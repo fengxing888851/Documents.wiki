@@ -65,35 +65,35 @@ Installing from source core:
 
 （1）克隆Git项目的版本库到本地
 
-git clone git://git.kernel.org/pub/scm/git/git.git
+`git clone git://git.kernel.org/pub/scm/git/git.git`
 
-cd git
+`cd git`
 
  (2)如果已经克隆过版本库，直接在工作区更新：
 
-git fetch
+`git fetch`
 
  （3) 先清理：
 
-git clean -fdx
+`git clean -fdx`
 
-git reset --hard
+`git reset --hard`
 
  （4）查看Git的里程碑
 
-git tag
+`git tag`
 
-v1.7.4.1
+ `v1.7.4.1`
 
  （5）检查出该版本的代码
 
-git checkout v1.7.4.1
+`git checkout v1.7.4.1`
 
  （6） 执行安装
 
-make prefix=/usr/local all doc info
+`make prefix=/usr/local all doc info`
 
-make prefix=/usr/local install install-doc install-html install-info
+`make prefix=/usr/local install install-doc install-html install-info`
 
 对于其他的Linux版本，请查看相关的软件包安装工具使用方法。msysgit项目提供了Windows版本的Git，地址是http://code.google.com/p/msysgit/
 
