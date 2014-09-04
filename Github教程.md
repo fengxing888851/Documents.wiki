@@ -41,6 +41,12 @@ Git 需要将代码的变化显示的与下一次提交进行关联。举个例�
 
 sudo apt-get install git-core
 
+RHEl,CentOS:
+
+yum install git    or(git-core)
+
+yum install git-svn  git-email git-gui gitk
+
 对于其他的Linux版本，请查看相关的软件包安装工具使用方法。msysgit项目提供了Windows版本的Git，地址是http://code.google.com/p/msysgit/
 
 # 3 Git配置
