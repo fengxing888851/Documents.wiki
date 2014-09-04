@@ -50,10 +50,13 @@ sudo apt-get install git-core
 ## 3.1 用户信息
 
 通过如下命令来配置用户名和Email
+
 `git config --global user.name "Example Surname"`
 
 `git config --global user.email "your.email@gmail.com"`
+
 `# Set default so that all changes are always pushed to the repository`
+
 `git config --global push.default "matching" `
 
 获取Git配置信息，执行以下命令：
