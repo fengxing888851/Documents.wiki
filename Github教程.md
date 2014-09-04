@@ -824,10 +824,11 @@ git config --global alias.add-commit '!git add . -A && git commit'
 有用的Git命令
 ***
 
-命令	                                描述
-git blame filename	        谁创建了或者是修改了这个文件
-git checkout -b mybranch	以上上个commit信息为起点，创建一条
-master~1	                新的分支
+git blame filename--------------谁创建了或者是修改了这个文件
+
+git checkout -b mybranch--------以上上个commit信息为起点，创建一条
+
+master~1------------------------新的分支
 ***
 
 
