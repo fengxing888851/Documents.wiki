@@ -39,13 +39,27 @@ Git 需要将代码的变化显示的与下一次提交进行关联。举个例�
 
 在Ubuntu上，你可以通过apt来安装git命令行工具
 
-sudo apt-get install git-core
+`sudo apt-get install git-core`
 
 RHEl,CentOS:
 
-yum install git    or(git-core)
+`yum install git    (or git-core)`
 
-yum install git-svn  git-email git-gui gitk
+`yum install git-svn  git-email git-gui gitk`
+
+Installing from source core:
+
+`tar -jxvf git-1,7.4.1.tar.bz2`
+
+`cd git-1.7.4.1/`
+
+`make prefix=/usr/local all`
+
+`# documents make prefix=/usr/local doc info`
+
+`# make prefix=/usr/local install-doc install-html install-info `
+
+`make install `
 
 对于其他的Linux版本，请查看相关的软件包安装工具使用方法。msysgit项目提供了Windows版本的Git，地址是http://code.google.com/p/msysgit/
 
