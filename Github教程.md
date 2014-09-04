@@ -279,6 +279,7 @@ Git会忽略空的文件夹。如果你想版本控制包括空文件夹，根�
 ## 5.4 显示已有的远端仓库
 
 通过以下命令查看已经存在的远端仓库
+
 `# Show the existing defined remote repositories`
 
 `git remote`
@@ -902,7 +903,7 @@ Git支持远端的操作。Git支持多种的传输类型，Git自带的协议�
 
 `git remote add githttp https://vogella@github.com/vogella/gitbook.git`
 
-#3 13.3 通过http和代理服务器进行远端操作
+## 13.3 通过http和代理服务器进行远端操作
 如果你的防火墙屏蔽了出http以外的所有协议，那么使用http协议来获取仓库是非常好的方法。.
 Git同样支持通过代理服务器使用http协议。下面的Git命令会展示这一点。你可以为所有的程序设置代理服务器或者只是为Git服务提供。
 下面的例子用到了环境变量
