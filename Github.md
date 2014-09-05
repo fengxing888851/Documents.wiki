@@ -20,6 +20,8 @@
 
 ## 3 Repositories 初始化
 
+![](http://image.beekka.com/blog/2014/bg2014061202.jpg)
+
 3.1 克隆版本库
 
 `git clone https://github.com/fengxing888851/Hello.git`
@@ -82,15 +84,32 @@ git branch `### 为当前分支`
 
 git branch -D mybranch1 `###删除分支要切换到其他分支，且不能为默认分支（即HEAD默认分支）`
 
-git push origin ：mybranch1 `### 省略本地分支名，用空文件代替`
+git push origin ：mybranch1 `### 省略本地分支名，用空文件代替，删除指定的远程分支`
  
-#### git push
+#### git push : 将本地分支更新，推送到远程主机
+
+_如果有版本库，git push/pull 都是基于版本库的_
 
 `git push <远程主机名origin> <本地分支名> : [<远程分支名>]`
 
-#### git pull 
+#### git pull 取回远程主机某个分支的更新，再与本地指定的分支合并
 
 `git pull <远程主机名origin> <远程分支名master> ： <本地分支名master or branch>`  `### 合并，冒号后省略`
+
+#### git remote ： 管理远程主机名
+
+`git remote` `### 列出所有远程主机`
+
+`git remote -v` `### 可以查看远程主机地址`
+
+`git remote show <主机名>` `### 查看主机详细信息`
+
+`git remote add/rm/rename <主机名> <url>` `### 添加/删除/重命名远程主机`
+
+#### git fetch ： 远程主机更新取回本地
+
+`git fetch <主机名> [<分支名>]`  `### 取回远程主机的分支`
+
 
 
 
