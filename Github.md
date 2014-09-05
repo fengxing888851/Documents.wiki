@@ -88,6 +88,9 @@ git push origin ：mybranch1 `### 省略本地分支名，用空文件代替`
 
 `git push <远程主机名origin> <本地分支名> : [<远程分支名>]`
 
-#### git pull <><><>
+#### git pull 
+
+`git pull <远程主机名origin> <远程分支名master> ： <本地分支名master or branch>`  `### 合并，冒号后省略`
+
 
 
