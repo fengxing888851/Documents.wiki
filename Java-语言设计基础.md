@@ -114,23 +114,15 @@ Java是大小写敏感的。
 *  12、保留字：const, goto
 
 
+## 4，java语法之基本数据类型和基本操作
 
+**基本数据类型分类：**
 
-4，java语法之基本数据类型和基本操作
-
-基本数据类型分类：
-
-
-字符类型 char 
-布尔类型 boolean 
-数值类型 整数类型：
-byte
-short
-int
-long
-浮点类型：
-float
-double 
+* 字符类型 char 
+* 布尔类型 boolean 
+* 数值类型 * 整数类型：byte ， short ， int ， long
+          * 浮点类型：float ， double
+        
 
 
 基本数据类型特点：
