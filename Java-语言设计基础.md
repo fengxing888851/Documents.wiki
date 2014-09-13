@@ -386,512 +386,596 @@ b.目标类型的取值范围要大于源类型
                       如果字符串少于12个字符，前面加空格。如果字符串项目多于12个字符，宽度自动增加。 
 
 
-在string中格式化：
+**在string中格式化：**
+
+String s=String.format("count is %d and amount is %f",5,45.22);  
+
+## 5，Java语法之程序控制流程
+
+### 5.1、if条件语句
+    if... 
+
+`if(test)  `
+
+`{  `
+
+    `...  `
+
+`}  `
+
+    if...else... 
 
 
+`if(test)  `
 
+`{  `
 
-[java] view plaincopy
-01.String s=String.format("count is %d and amount is %f",5,45.22);  
+    `...  `
 
+`}  `
 
+`else  `
 
+`{  `
 
+    `...  `
 
-5，Java语法之程序控制流程
-
-5.1、if条件语句
-a.if... 
-
-
-
-
-[java] view plaincopy
-01.if(test)  
-02.{  
-03.    ...  
-04.}  
-
-b.if...else... 
-
-
-
-
-[java] view plaincopy
-01.if(test)  
-02.{  
-03.    ...  
-04.}  
-05.else  
-06.{  
-07.    ...  
-08.}  
+`}  `
 
 可简写为：变量 = 布尔表达式? 语句1:语句2;
-c.if...else if...else... 
+     if...else if...else... 
+
+`if(test1)  `
+
+`{  `
+
+    `...  `
+
+`}  `
+
+`else if(test2)  `
+
+`{  `
+
+    `...  `
+
+`}  `
+
+`else  `
+
+`{  `
+
+    `...  `
+
+`}  `
 
 
+### 5.2、switch选择语句
 
+`switch(表达式)  `
 
-[java] view plaincopy
-01.if(test1)  
-02.{  
-03.    ...  
-04.}  
-05.else if(test2)  
-06.{  
-07.    ...  
-08.}  
-09.else  
-10.{  
-11.    ...  
-12.}  
+`{  `
 
+`case 取值1:  `
 
+    `语句块1;  `
 
+    `break;  `
 
-5.2、switch选择语句
+`...  `
 
+`case 取值n:  `
 
+    `语句块n;  `
 
-[java] view plaincopy
-01.switch(表达式)  
-02.{  
-03.case 取值1:  
-04.    语句块1;  
-05.    break;  
-06....  
-07.case 取值n:  
-08.    语句块n;  
-09.    break;  
-10.default:  
-11.    语句块n+1;  
-12.    break;  
-13.}  
+    `break;  `
+
+`default:  `
+
+    `语句块n+1;  `
+
+    `break;  `
+
+`}  `
 
 语句从匹配处开始执行，直到遇到break语句或是达到switch语句的末端。这种情形称作向下贯通行为。
 
 
-5.3、条件表达式
+### 5.3、条件表达式
+
+`y=(x>0)?1:-1;  `
 
 
+### 5.4、while循环语句
+
+`while(条件表达式)  `
+
+`{  `
+
+    `执行语句  `
+
+`}  `
 
 
-[java] view plaincopy
-01.y=(x>0)?1:-1;  
+### 5.5、do while循环语句
+
+`do{  `
+
+    `执行语句  `
+
+`}while(条件表达式);  `
 
 
-5.4、while循环语句
+### 5.6、for循环语句
 
 
+`for(int i = 0; i<10;i++)  `
 
-[java] view plaincopy
-01.while(条件表达式)  
-02.{  
-03.    执行语句  
-04.}  
+`{  `
 
+    `执行语句  `
 
-5.5、do while循环语句
+`}  `
 
 
-
-[java] view plaincopy
-01.do{  
-02.    执行语句  
-03.}while(条件表达式);  
+### 5.7、增强for循环
 
 
-5.6、for循环语句
+for (循环变量类型 循环变量名称: 要被遍历的对象)  
+{  
+    执行语句  
+}  
 
 
+### 5.8、break与continue语句
 
-[java] view plaincopy
-01.for(int i = 0; i<10;i++)  
-02.{  
-03.    执行语句  
-04.}  
-
-
-5.7、增强for循环
+    a.无标号的break语句会跳出最内层循环（while,do,for,switch），执行下一条语句。
+    b.无标号的continue语句的作用是跳过当前循环的剩余语句块，接着执行下一次循环。
+    c.带标号的break或continue可以跳转到指定的循环层次语句位置。
 
 
+`outer:  `
 
-[java] view plaincopy
-01.for (循环变量类型 循环变量名称: 要被遍历的对象)  
-02.{  
-03.    执行语句  
-04.}  
+    `for(int i = 1; i<10; i++)  `
 
+    `{  `
 
-5.8、break与continue语句
-a.无标号的break语句会跳出最内层循环（while,do,for,switch），执行下一条语句。
+    `inner:  `
 
-b.无标号的continue语句的作用是跳过当前循环的剩余语句块，接着执行下一次循环。
+        `for(int j = 1; j<10; j++)  `
 
-c.带标号的break或continue可以跳转到指定的循环层次语句位置。
+        `{  `
 
+            `if(i*j>50)  `
 
+                `break outer;  `
 
+                `//continue outer;  `
 
-[java] view plaincopy
-01.outer:  
-02.    for(int i = 1; i<10; i++)  
-03.    {  
-04.    inner:  
-05.        for(int j = 1; j<10; j++)  
-06.        {  
-07.            if(i*j>50)  
-08.                break outer;  
-09.                //continue outer;  
-10.            System.out.println(i*j);  
-11.        }  
-12.    }  
+            `System.out.println(i*j);  `
+
+        `}  `
+
+    `}  `
 
 
+## 6，Java语法之函数
 
+### 6.1、Java中函数的格式：
 
+#### 1、定义函数的格式
 
+` 返回值类型 函数名（参数类型 形式参数1，参数类型形式参数2，...）`
 
- 6，Java语法之函数
+`{`
 
-6.1、Java中函数的格式：
+     `程序代码`
 
-1、定义函数的格式
- 返回值类型 函数名（参数类型 形式参数1，参数类型形式参数2，...）
-{
-     程序代码
-    return 返回值;
- }
-2、函数的重载
- 函数的重载就是在一个类中可以同时存在一个以上的同名函数，只要它们的参数个数或类型不同即可。
+    `return 返回值;`
 
+ `}`
 
-6.2、Java中函数的参数都是传值的
+#### 2、函数的重载
+ 
+函数的重载就是在一个类中可以同时存在一个以上的同名函数，只要它们的参数个数或类型不同即可。
+
+### 6.2、Java中函数的参数都是传值的
 
 众所周知，java和C、C++中都不能通过值传递的方式实现两个整数的交换。
-
 
 即下面的函数是不能成功交换两个整数的：
 
 
+`public void swap1(int a,int b)  `
 
+`{   `
 
-[java] view plaincopy
-01.public void swap1(int a,int b)  
-02.{   
-03.    //值参数传递不能实现交换两个整数  
-04.    int t;  
-05.    t = a;  
-06.    a = b;  
-07.    b = t;  
-08.}  
+    `//值参数传递不能实现交换两个整数  `
 
+    `int t;  `
+
+    `t = a;  `
+
+    `a = b;  `
+
+    `b = t;  `
+
+`}  `
 
 
 在C++,可以通过引用或者指针来实现两个整数的交换，实质上是通过地址传递来实现两个整数的交换的。
 
 
+`//c++代码  `
 
+`void swap2(int &a,int &b)//引用传递   `
 
+`{  `
 
-[cpp] view plaincopy
-01.//c++代码  
-02.void swap2(int &a,int &b)//引用传递   
-03.{  
-04. int temp;  
-05. temp = a;  
-06. a = b;  
-07. b = temp;  
-08.}  
+ `int temp;  `
+
+ `temp = a;  `
+
+ `a = b;  `
+
+ `b = temp;  `
+
+`}  `
 
 还可以通过指针来实现两个整数的交换
 
+`//C++代码  `
 
+`void swap2(int *a,int *b)//指针，地址传递   `
 
-[cpp] view plaincopy
-01.//C++代码  
-02.void swap2(int *a,int *b)//指针，地址传递   
-03.{  
-04. int temp;  
-05. temp = *a;  
-06. *a = *b;  
-07. * b = temp;  
-08.}  
+`{  `
+
+ `int temp;  `
+
+ `temp = *a;  `
+
+ `*a = *b;  `
+
+ `* b = temp;  `
+
+`}  `
 
 
 那么java中又是如何实现两个整数的交换呢？
 
-方法1：通过数组方式交换（实际Java中数组也是对象，所以引用传递）：
+**方法1：**通过数组方式交换（实际Java中数组也是对象，所以引用传递）：
 
 这是因为java中数组的传递是引用传递，如果一定要通过一个   method   来实现，下面的形式也许可以：
 
 
+`void  swap(int[]  a)   //传入数组，相当于引用传递  `
+
+`{   `
+
+    `if(a==null||a.length!=2)  `
+
+        `throw new IllegalArgumentException();  `
+
+         
+    `int temp=a[0];  `
+
+    `a[0]=a[1];  `
+
+    `a[1]=temp;  `
+
+`}   `
 
 
+**方法2：**构造对象
 
-[java] view plaincopy
-01.void  swap(int[]  a)   //传入数组，相当于引用传递  
-02.{   
-03.    if(a==null||a.length!=2)  
-04.        throw new IllegalArgumentException();  
-05.          
-06.    int temp=a[0];  
-07.    a[0]=a[1];  
-08.    a[1]=temp;  
-09.}   
-
-
-方法2：构造对象
 这也是因为对象是以引用传递方式：
 
+`class Num  `
 
+`{  `
 
+    `int value;  `
 
-[java] view plaincopy
-01.class Num  
-02.{  
-03.    int value;  
-04.}  
-05.  
-06.  
-07.public class TestSwap   
-08.{  
-09.    public static void main(String args[])  
-10.    {  
-11.        Num a=new Num();  
-12.        Num b=new Num();  
-13.        a.value=12;  
-14.        b.value=234;  
-15.        System.out.println("a="+a.value+" b="+b.value);  
-16.        swap(a,b);  
-17.        System.out.println("a="+a.value+" b="+b.value);  
-18.    }  
-19.    public static void swap(Num a,Num b)  
-20.    {  
-21.        Num temp=new Num();  
-22.        temp.value=a.value;  
-23.        a.value=b.value;  
-24.        b.value=temp.value;  
-25.    }  
-26.}  
+`}  `
+  
+  
+`public class TestSwap   `
 
+`{  `
 
+    `public static void main(String args[])  `
 
+    `{  `
+
+        `Num a=new Num();  `
+
+        `Num b=new Num();  `
+
+        `a.value=12;  `
+
+        `b.value=234;  `
+
+        `System.out.println("a="+a.value+" b="+b.value);  `
+
+        `swap(a,b);  `
+
+        `System.out.println("a="+a.value+" b="+b.value);  `
+
+    `}  `
+
+    `public static void swap(Num a,Num b)  `
+
+    `{  `
+
+        `Num temp=new Num();  `
+
+        `temp.value=a.value;  `
+
+        `a.value=b.value;  `
+
+        `b.value=temp.value;  `
+
+    `}  `
+
+`}  `
 
 而Integer不行， 
 
-1、Integer本身是值对象(value   object)，不能修改它的内容（初始化后不能改变其值）。实际上，串对象String都不能改变； 
-2、就算Integer本身可以修改，自动装箱、拆箱也不灵： 
+    1、Integer本身是值对象(value   object)，不能修改它的内容（初始化后不能改变其值）。实际上，串对象String都不能改变； 
+    2、就算Integer本身可以修改，自动装箱、拆箱也不灵： 
+
+
+`void swap(Integer a,Integer b)    `
+ 
+`{   交换ao和bo中的实际数据   }   `
+
+`int   a,b;   `
+
+`swap(a,b);   //   自动装箱机制生成了两个临时对象，不过调用返回时不能传回a和b。   `
+
+`最多只能这样：   `
+
+`Integer   a1=a;   `
+
+`Integer   b1=b;   `
+
+`swap(a1,b1);   `
+
+`a   =   a1;   `
+
+`b   =   b1;  `
 
 
 
+## 7，Java语法之数组
 
-[java] view plaincopy
-01.void swap(Integer a,Integer b)     
-02.{   交换ao和bo中的实际数据   }   
-03.int   a,b;   
-04.swap(a,b);   //   自动装箱机制生成了两个临时对象，不过调用返回时不能传回a和b。   
-05.最多只能这样：   
-06.Integer   a1=a;   
-07.Integer   b1=b;   
-08.swap(a1,b1);   
-09.a   =   a1;   
-10.b   =   b1;  
-
-
-
-7，Java语法之数组
-
-7.1、数组的定义
+### 7.1、数组的定义
 
 数组是对象。
+
 如： int [ ]  x = new int[100];
+
 或 ：int x [ ]  = new int[100];（这种方式主要是为了适应C/C++程序员） 
+
 声明一个数组变量：int [ ] x;并不会在内存中给数组分配任何空间，仅创建一个引用数组的存储地址。 
 
 数组创建后，其元素赋予默认值，数值型基本数据类型默认值为0，char类型为‘\u0000’，boolean类型为false。
 
-7.2、数组的静态初始化
+### 7.2、数组的静态初始化
+
 如：int [ ] x = new int [ ] {3,4,5};
 
-7.3、多维数据
-如：
-int [ ][ ] xx = new int [3][ ];
- xx[0] = new int[3];
- xx[1] = new int[2];
- xx[2] = new int[3]; 
+### 7.3、多维数据
 
-7.4、数组的复制
+**如：**
+
+`int [ ][ ] xx = new int [3][ ];`
+
+ `xx[0] = new int[3];`
+
+ `xx[1] = new int[2];`
+
+ `xx[2] = new int[3]; `
+
+### 7.4、数组的复制
 
 错误：array1 = array2;
+
 该语句并不能将array2的内容复制给array1，而是将array2的引用传给了array1。使用array1 = array2 这个语句之后，array1，array2指向了同一个数组，如下图所示：
 
-
-
-
+![](http://my.csdn.net/uploads/201208/21/1345561773_6159.jpg)
 
 这样，array2之前所引用的数组不能再引用了，变成了垃圾，会被JVM自动回收的。所以使用“=”是不能进行数组的复制，它实际上是将=右边的数组的引用传给了=左边的数组变量，达到两个数组变量指向同样的内存地址。
 
 
 常用的数组复制的方法有以下3种：
-1.使用循环语句逐个复制数组的元素（最简单的方法）
 
+    1.使用循环语句逐个复制数组的元素（最简单的方法）
+    2.使用System类中的静态方法arraycopy
 
-2.使用System类中的静态方法arraycopy
+`public static void arraycopy(Object src,int srcPos,Object dest,int destPos,int length)`  
 
+**参数：**
 
-
-
-
-[java] view plaincopy
-01.public static void arraycopy(Object src,int srcPos,Object dest,int destPos,int length)  
-
-参数：
 src - 源数组。
+
 srcPos - 源数组中的起始位置。
+
 dest - 目标数组。
+
 destPos - 目标数据中的起始位置。
+
 length - 要复制的数组元素的数量。
+
  另外：arraycopy方法没有给目标数组分配内存空间，复制前需要创建目标数组并给它分配内存。复制完成后，各自占有独立空间。 
 
 
+ `//使用System中的静态方法arraycopy复制数组     `
 
+`int[] targetArray = new int[sourceArray.length];  `
 
-[java] view plaincopy
-01. //使用System中的静态方法arraycopy复制数组     
-02.int[] targetArray = new int[sourceArray.length];  
-03.System.arraycopy(sourceArray, 0, targetArray, 0, sourceArray.length);   
+`System.arraycopy(sourceArray, 0, targetArray, 0, sourceArray.length);   `
 
-3.使用clone方法复制数组
+    3.使用clone方法复制数组
  
+`int[] targetArray = new int[sourceArray.length];  `
+
+`/*使用clone方法将int[]型数组,将sourceArray复制到targetArray `
+
+`*由于clone方法返回值的类型是对象Object,所以要使用（int[]）强制转换为int[] `
+
+`*/   `
+
+`targetArray = (int[])sourceArray.clone(); ` 
 
 
-
-[java] view plaincopy
-01.int[] targetArray = new int[sourceArray.length];  
-02./*使用clone方法将int[]型数组,将sourceArray复制到targetArray 
-03.*由于clone方法返回值的类型是对象Object,所以要使用（int[]）强制转换为int[] 
-04.*/   
-05.targetArray = (int[])sourceArray.clone();  
-
-
-7.5、数组作为形参
+### 7.5、数组作为形参
 
 对于基本数据类型的参数，传递的是实参的值。
 
 对于数组类型的参数，传递的是数组的引用。
 
-7.6、Arrays类
+### 7.6、Arrays类
 
-进行排序：
+**进行排序：**
 
+`java.util.Arrays.sort(array); ` 
 
+**二分查找： **
 
+`java.util.Arrays.binarySearch(array,key);  `
 
-[java] view plaincopy
-01.java.util.Arrays.sort(array);  
+**数组相当判断： **
 
-
-二分查找： 
-
-
-
-
-[java] view plaincopy
-01.java.util.Arrays.binarySearch(array,key);  
+`java.util.Arrays.equals(array1,array2);  `
 
 
-数组相当判断： 
+## 8，面向对象的概念
+
+### 8.1、面向对象举例
 
 
+`//TestCircle.java  `
+
+`class Circle  `
+
+`{  `
+
+`    //---------------静态数据-----------------  `
+
+`    static int numOfObjects=0;   //静态数据  `
+
+`      `
+
+`    //---------------静态方法-----------------  `
+
+`    static int getNumOfObjects() //静态方法，其中只能使用静态数据，不能用实例变量radius  `
+
+`    {  `
+
+`        return numOfObjects;  `
+
+`    }  `
+
+`      `
+
+`    //---------------数据域-----------------  `
+
+`    double radius=1.0;  `
+
+`  `
+
+`      `
+
+`    //---------------构造方法1-----------------  `
+
+`    //类如果没有声明构造方法，类隐含声明一个方法体为空的无参构造方法，此称之为默认构造函数  `
+
+`    Circle()  `
+
+`    {  `
+
+`        numOfObjects++;  `
+
+`    }  `
+
+`  `
+
+`          `
+
+`    //---------------构造方法2-----------------  `
+
+`    //1，构造方法可以重载  `
+
+`    //2，构造方法无返回值,与类同名  `
+
+`    //3，构造方法的调用是在创建一个对象使用new操作符时进行的  `
+
+`2   //4，构造方法的作用是初始化对象  `
+
+`    Circle(double radius)  `
+
+`    {  `
+
+`        this.radius=radius;  `
+
+`        numOfObjects++;  `
+
+`    }  `
+
+`  `
+
+`  `
+
+`    double getArea()  `
+
+`    {  `
+
+`        return radius*radius*Math.PI;  `
+
+`    }  `
+
+`}  `
+
+`  `
+
+`//文件中唯一的公共类：包含main方法，与文件名同名，public。  `
+
+`public class Main  `
+
+`{  `
+
+`    public static void main(String args[])  `
+
+`    {  `
+
+`        Circle myCircle = new Circle(10);  `
+
+`        System.out.println(myCircle.getArea());  `
+
+`    }  `
+
+`}  `
 
 
-[java] view plaincopy
-01.java.util.Arrays.equals(array1,array2);  
-
-
-
-8，面向对象的概念
-
-8.1、面向对象举例
-
-
-
-
-[java] view plaincopy
-01.//TestCircle.java  
-02.class Circle  
-03.{  
-04.    //---------------静态数据-----------------  
-05.    static int numOfObjects=0;   //静态数据  
-06.      
-07.    //---------------静态方法-----------------  
-08.    static int getNumOfObjects() //静态方法，其中只能使用静态数据，不能用实例变量radius  
-09.    {  
-10.        return numOfObjects;  
-11.    }  
-12.      
-13.    //---------------数据域-----------------  
-14.    double radius=1.0;  
-15.  
-16.      
-17.    //---------------构造方法1-----------------  
-18.    //类如果没有声明构造方法，类隐含声明一个方法体为空的无参构造方法，此称之为默认构造函数  
-19.    Circle()  
-20.    {  
-21.        numOfObjects++;  
-22.    }  
-23.  
-24.          
-25.    //---------------构造方法2-----------------  
-26.    //1，构造方法可以重载  
-27.    //2，构造方法无返回值,与类同名  
-28.    //3，构造方法的调用是在创建一个对象使用new操作符时进行的  
-29.    //4，构造方法的作用是初始化对象  
-30.    Circle(double radius)  
-31.    {  
-32.        this.radius=radius;  
-33.        numOfObjects++;  
-34.    }  
-35.  
-36.  
-37.    double getArea()  
-38.    {  
-39.        return radius*radius*Math.PI;  
-40.    }  
-41.}  
-42.  
-43.//文件中唯一的公共类：包含main方法，与文件名同名，public。  
-44.public class Main  
-45.{  
-46.    public static void main(String args[])  
-47.    {  
-48.        Circle myCircle = new Circle(10);  
-49.        System.out.println(myCircle.getArea());  
-50.    }  
-51.}  
-
-
-注意：
+**注意：**
 
 
 1，可以把多个类放在一个文件中，但一个文件只能有一个公共类，且该公共类与文件名同名，包含main方法，如这里的TestCircle类。
 
-2，类的数据域如果没有显式赋值，会有默认值：引用型（如String）会赋值null，数值型（如int）会赋值0，boolean型会赋值false，char型会赋值'\u0000'；
+2，类的数据域如果没有显式赋值，会有默认值：引用型（如String）会赋值null，数值型（如int）会赋值0，boolean型会赋值false，char型会赋值'\u0000'； 而Java中方法的局部变量则不会有默认值，这时会报错。
 
-      而Java中方法的局部变量则不会有默认值，这时会报错。
 3，如果认为对象不再需要，可以显示赋值null，这样Java虚拟机将自动回收其所占空间。 
 
-8.2 、静态变量、静态方法和常量
+###  8.2 、静态变量、静态方法和常量
 
-1，静态变量、静态方法都是属于类而不是属于对象。
+ 1，静态变量、静态方法都是属于类而不是属于对象。
 
-2，静态方法只能调用静态变量、静态方法，不能调用实例变量和实例方法；反之，实例方法却可以调用实例变量、实例方法、静态变量、静态方法。这是因为实例变量是各个对象所独有的，直接调用就不知道是哪个对象了。
+ 2，静态方法只能调用静态变量、静态方法，不能调用实例变量和实例方法；反之，实例方法却可以调用实例变量、实例方法、静态变量、静态方法。这是因为实例变量是各个对象所独有的，直接调用就不知道是哪个对象了。
 
-3，常量的定义是：final double PI=3.14；它仅仅表示的是不可重新赋值。静态常量则可以被大家直接公用：static final double PI=3.14；
+ 3，常量的定义是：final double PI=3.14；它仅仅表示的是不可重新赋值。静态常量则可以被大家直接公用：static final double PI=3.14；
 
-8.3、可见性修饰符（访问控制）
+### 8.3、可见性修饰符（访问控制）
 
 1，访问修饰符是指private，默认修饰符（不用修饰符），protected，public四种。这里按照了访问修饰符所规定的被访问范围从小到大的顺序排列。
 
@@ -903,40 +987,37 @@ length - 要复制的数组元素的数量。
 
 大多数情况下，构造方法应该是公用的。但是，如果想防止用户创建类的实例，可以使用私有的构造方法。比如，因为Math类的所有方法都是静态的，没有必要创建实例。一个解决办法就是在类中定义一个虚设的私有的构造方法，Math类中有一个如下所示的私有构造方法，所以，Math类不能实例化：
 
+`private Math(){  `
+
+`}  `
 
 
+5，类本身只有两种访问控制：public和默认（定义时无访问控制符）。
 
-[java] view plaincopy
-01.private Math(){  
-02.}  
+    1、public修饰的类能被所有的类访问。
 
-
- 5，类本身只有两种访问控制：public和默认（定义时无访问控制符）。
-1、public修饰的类能被所有的类访问。
-2、默认修饰的类只能被同一包中所有的类访问。
+    2、默认修饰的类只能被同一包中所有的类访问。
 
 
-8.4、Java的可变类和不可变类
+### 8.4、Java的可变类和不可变类
 
 
 1， 可变类  ：当你获得这个类的一个实例引用时，你可以改变这个实例的内容。
+
 不可变类：当你获得这个类的一个实例引用时，你不可以改变这个实例的内容。不可变类的实例一但创建，其内在成员变量的值就不能被修改。
 
 
 2，如何创建一个自己的不可变类(Mutable and Immutable Objects)：
 
-.所有成员都是private
-.不提供对成员的改变方法，例如：setXXXX
-.确保所有的方法不会被重载。手段有两种：使用final Class(强不可变类)，或者将所有类方法加上final(弱不可变类)。
-.如果某一个类成员不是基本类型(primitive)或者不可变类，必须通过在成员初始化(in)或者get方法(out)时通过深度clone方法，来确保类的不可变。
-
+* 所有成员都是private
+* 不提供对成员的改变方法，例如：setXXXX
+* 确保所有的方法不会被重载。手段有两种：使用final Class(强不可变类)，或者将所有类方法加上final(弱不可变类)。
+* 如果某一个类成员不是基本类型(primitive)或者不可变类，必须通过在成员初始化(in)或者get方法(out)时通过深度clone方法，来确保类的不可变。
 
 3，一个类的所有数据都是私有的，且没有修改器，但它不一定是不可变类。这突出反映在2中的第四点，可以有以下一个例子：
 
+<script src="https://gist.github.com/fengxing888851/99d50865f982c7027c88.js"></script>
 
-
-
-[java] view plaincopy
 01.public class Student  
 02.{  
 03.    private int id;  
@@ -993,15 +1074,8 @@ length - 要复制的数组元素的数量。
 
 解决方法是：深度复制（具体见上代码注释部分）
 
+### 8.5、关键字this
 
-
-
-8.5、关键字this
-
-
-
-
-[java] view plaincopy
 01.class Foo  
 02.{  
 03.    int i = 5;  
@@ -1019,42 +1093,35 @@ length - 要复制的数组元素的数量。
 15.}  
 
 
-【注意】隐藏的实例变量用this来引用，隐藏的静态变量用类名来引用。
+**【注意】**隐藏的实例变量用this来引用，隐藏的静态变量用类名来引用。
 
 另外，可以使用"this(参数)"形式调用其它构造函数。
 
-8.6、垃圾回收：
+### 8.6、垃圾回收：
+
 a.finalize()方法。finalize()方法的作用类似于C++中的析构方法，其是在对象已变成垃圾即将从内存中释放前调用（不是在对象变成垃圾前调用）。这并不是一个可靠的机制。
+
 b.System.gc()。这个方法可以强制启动垃圾回收器来回收垃圾。
  
 
-9，String类
+## 9，String类
 
-9.1、String类概述
+### 9.1、String类概述
 
-1、String是final类，不可继承；
-2、String类比较字符串相等时时不能用“ == ”，只能用“equals”； 
-3、String类不可更改，StringBuilder和StringBuffer类能够创建灵活可变的字符串。
-
-
-9.2、String的字符串常量池
+    1、String是final类，不可继承；
+    2、String类比较字符串相等时时不能用“ == ”，只能用“equals”； 
+    3、String类不可更改，StringBuilder和StringBuffer类能够创建灵活可变的字符串。
 
 
+### 9.2、String的字符串常量池
+
+`String s1="abc";  `
+
+`String s2="abc";  `
+
+`System.out.println(s1==s2);//true  `
 
 
-[java] view plaincopy
-01.String s1="abc";  
-02.String s2="abc";  
-03.System.out.println(s1==s2);//true  
-
-
-
-
-
-
-
-
-[java] view plaincopy
 01.String s1="abc";  
 02.String s2=new String("abc")  
 03.System.out.println(s1==s2);//false  
