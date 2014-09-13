@@ -1018,6 +1018,8 @@ length - 要复制的数组元素的数量。
 
 <script src="https://gist.github.com/fengxing888851/99d50865f982c7027c88.js"></script>
 
+![](https://gist.github.com/99d50865f982c7027c88.git)
+
 01.public class Student  
 02.{  
 03.    private int id;  
@@ -1122,31 +1124,37 @@ b.System.gc()。这个方法可以强制启动垃圾回收器来回收垃圾。
 `System.out.println(s1==s2);//true  `
 
 
-01.String s1="abc";  
-02.String s2=new String("abc")  
-03.System.out.println(s1==s2);//false  
+`String s1="abc";  `
+
+`String s2=new String("abc")  `
+
+`System.out.println(s1==s2);//false  `
 
 
+`String s1="abc";  `
 
+`String s2=s1.intern();  `
 
-
-
-[java] view plaincopy
-01.String s1="abc";  
-02.String s2=s1.intern();  
-03.System.out.println(s1==s2);//true  
+`System.out.println(s1==s2);//true  `
 
 
 1，Java有一个初始时为空的字符串池，它由类 String 私有地维护。
+
 2，字符串对象的创建方式有两种，如下:
 
 String s1 = new String("");   //第一种
+
 String s2 = "";                //第二种
+
 第一种始终不会入池的.
+
 第二种要看情况而定(等号右边如果是常量则入池,非常量则不入池)
-例:
-String s3 = "a" + "b"; //"a"是常量,"b"是常量,常量+常量=常量,所以会入池.
-String s4 = s1 + "b";   //s1是变量,"b"是常量,变量+常量!=常量,所以不会入池.
+
+**例:**
+
+    String s3 = "a" + "b"; //"a"是常量,"b"是常量,常量+常量=常量,所以会入池.
+    String s4 = s1 + "b";   //s1是变量,"b"是常量,变量+常量!=常量,所以不会入池.
+
 一旦入池的话,就会先查找池中有无此对象.如果有此对象,则让对象引用指向此对象;如果无此对象,则先创建此对象,再让对象引用指向此对象.
 
 
@@ -1160,16 +1168,13 @@ java字符串String的实例方法intern()【也叫字符串扣留】就是为�
 
 
 
-9.3、字符串转换
+### 9.3、字符串转换
 
 注：字符串可以使用加号“+”同其他的数据类型相连而形成一个新的字符串。
 
 字符串与Int型之间的转换：
 
 
-
-
-[java] view plaincopy
 01.//将整数值（2）转换为字符串（"2")  
 02.String s = String.valueOf(2);  
 03.String ss = Integer.toString(2);  
