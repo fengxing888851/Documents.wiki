@@ -64,21 +64,21 @@ Java是大小写敏感的。
 
 除了//和/*这两种注释，Java还支持一种称为Java文档注释的特殊注释，以/**开头，*/结尾，主要用于描述类、数据和方法，它可以通过JDK的javadoc命令转换为HTML文件。
 
-`/**Title: XXXX DRIVER 3.0 `
+/**Title: XXXX DRIVER 3.0 
 
-`*Description: XXXX DRIVER 3.0 `
+*Description: XXXX DRIVER 3.0 
 
-`*Copyright: Copyright (c) 2003 `
+*Copyright: Copyright (c) 2003 `
 
-`*Company:XXX `
+*Company:XXX `
 
-`* `
+* `
 
-`* @author Java Development Group `
+* @author Java Development Group `
 
-`* @version 3.0 `
+* @version 3.0 `
 
-`*/  `
+*/  
 
 **命名习惯：**
 * 1、包名中的字母一律小写。如：xxxyyyzzz。
@@ -1018,104 +1018,55 @@ length - 要复制的数组元素的数量。
 
 ![](git@gist.github.com:99d50865f982c7027c88.git)
 
-<code>
-01.public class Student  
+public class Student  
+	{  
+	    private int id;  
+	    private BirthDate birthDate;  
+	  
+	  
+	    public Student(int id, BirthDate birthDate)  
+	    {  
+	        this.id = id;  
+	        this.birthDate = birthDate;  
+	        //深度复制：this.birthDate = new BirthDate(birthDate);  
+	    }  
+	  
+	  
+	    //Getters  
+	    public int getId()  
+	    {  
+	        return id;  
+	    }  
+	    public  BirthDate getBirthDate()  
+	    {  
+	        return  birthDate;  
+	        //深度复制：return new BirthDate(birthDate);  
+	    }  
+	}  
+	  
+	  
+	public  class  BirthDate  
+	{  
+	    private int year;  
+	    private int month;  
+	    private int day;  
+	  
+	  
+	    public BirthDate(int year, int month, int day)  
+	    {  
+	        this.year = year;  
+	        this.month = month;  
+	        this.day = day;  
+	    }  
+	  
+	  
+	    //Setters  
+	    public void setYear(int year)  
+	    {  
+	        this.year = year;  
+	    }  
+	}  
 
-02.{  
-
-03.    private int id;  
-
-04.    private BirthDate birthDate;  
-
-05.  
-
-06.  
-
-07.    public Student(int id, BirthDate birthDate)  
-
-08.    {  
-
-09.        this.id = id;  
-
-10.        this.birthDate = birthDate;  
-
-11.        //深度复制：this.birthDate = new BirthDate(birthDate);  
-
-12.    }  
-
-13.  
-
-14.  
-
-15.    //Getters  
-
-16.    public int getId()  
-
-17.    {  
-
-18.        return id;  
-
-19.    }  
-
-20.    public  BirthDate getBirthDate()  
-
-21.    {  
-
-22.        return  birthDate;  
-
-23.        //深度复制：return new BirthDate(birthDate);  
-
-24.    }  
-
-25.}  
-
-26.  
-
-27.  
-
-28.public  class  BirthDate  
-
-29.{  
-
-30.    private int year;  
-
-31.    private int month;  
-
-32.    private int day;  
-
-33.  
-
-34.  
-
-35.    public BirthDate(int year, int month, int day)  
-
-36.    {  
-
-37.        this.year = year;  
-
-38.        this.month = month;  
-
-39.        this.day = day;  
-
-40.    }  
-
-41.  
-
-42.  
-
-43.    //Setters  
-
-44.    public void setYear(int year)  
-
-45.    {  
-
-46.        this.year = year;  
-
-47.    }  
-
-48.}  
-
-</code>
 
 其中，Student类所有数据均私有，且没有Setters，但是使用getBirthDate()方法返回数据域birthDate，这是BirthDate对象的一个引用，而BirthDate有Setters，通过这个引用，可以用setYear()方法改变year，因此也就改变了Student对象的内容，因此，也就没有达到不可变对象的效果。 
 
