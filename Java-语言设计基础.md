@@ -1022,6 +1022,7 @@ length - 要复制的数组元素的数量。
 
 ![](git@gist.github.com:99d50865f982c7027c88.git)
 
+<code>
 01.public class Student  
 02.{  
 03.    private int id;  
@@ -1070,7 +1071,7 @@ length - 要复制的数组元素的数量。
 46.        this.year = year;  
 47.    }  
 48.}  
-
+</code>
 
 其中，Student类所有数据均私有，且没有Setters，但是使用getBirthDate()方法返回数据域birthDate，这是BirthDate对象的一个引用，而BirthDate有Setters，通过这个引用，可以用setYear()方法改变year，因此也就改变了Student对象的内容，因此，也就没有达到不可变对象的效果。 
 
