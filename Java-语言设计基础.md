@@ -3,20 +3,20 @@
 
 ## 1，java背景
 
-特点：
+**特点**：
 
 一次编译，到处运行（Write Once, Run Anywhere.）。原理：
-Java源程序经编译后生成.class字节码文件，.class文件由Java虚拟机（JVM）解释执行。
-不同的操作系统下，只要有相应的Java字节码解释程序，.class文件就能够运行，这是Java跨平台性的根本。
 
-比较：
+Java源程序经编译后生成.class字节码文件，.class文件由Java虚拟机（JVM）解释执行。不同的操作系统下，只要有相应的Java字节码解释程序，.class文件就能够运行，这是Java跨平台性的根本。
+
+**比较：**
 
 c和java编程与执行的过程如下图所示：
 
 ![](http://img.my.csdn.net/uploads/201208/30/1346330766_8219.jpg)
 
 
-分类：
+**分类：**
 
 * java application:应用程序是独立的程序，能够在任何有JVM的计算机上运行。
 
@@ -28,15 +28,11 @@ c和java编程与执行的过程如下图所示：
 
 示例：
 
-
-
-
-[java] view plaincopy
-01.public class Welcome{  
-02.    public static void main(String [] args){  
-03.        System.out.println("welcome");  
-04.    }  
-05.}  
+`public class Welcome{  `
+    `public static void main(String [] args){  `
+        `System.out.println("welcome");  `
+    `}  `
+`}  `
 
 
 创建：
