@@ -16,6 +16,7 @@ Java源程序经编译后生成.class字节码文件，.class文件由Java虚拟
 c和java编程与执行的过程如下图所示：
 
 ![java](https://github.com/fengxing888851/Documents/blob/master/java_class_JVM.jpg)
+![](http://img.my.csdn.net/uploads/201208/30/1346330766_8219.jpg)
 
 
 分类：
