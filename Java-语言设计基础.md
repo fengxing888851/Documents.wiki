@@ -1075,22 +1075,22 @@ length - 要复制的数组元素的数量。
 解决方法是：深度复制（具体见上代码注释部分）
 
 ### 8.5、关键字this
+	class Foo  
+	{  
+	    int i = 5;  
+	    static double k = 0;  
+	      
+	    void setI(int i)  
+	    {  
+	        this.i = i;  
+	    }  
+	      
+	    static void setK(int k)  
+	    {  
+	        Foo.k = k;  
+	    }  
+	}  
 
-01.class Foo  
-02.{  
-03.    int i = 5;  
-04.    static double k = 0;  
-05.      
-06.    void setI(int i)  
-07.    {  
-08.        this.i = i;  
-09.    }  
-10.      
-11.    static void setK(int k)  
-12.    {  
-13.        Foo.k = k;  
-14.    }  
-15.}  
 
 
 **【注意】**隐藏的实例变量用this来引用，隐藏的静态变量用类名来引用。
@@ -1114,26 +1114,25 @@ b.System.gc()。这个方法可以强制启动垃圾回收器来回收垃圾。
 
 
 ### 9.2、String的字符串常量池
-
-`String s1="abc";  `
-
-`String s2="abc";  `
-
-`System.out.println(s1==s2);//true  `
-
-
-`String s1="abc";  `
-
-`String s2=new String("abc")  `
-
-`System.out.println(s1==s2);//false  `
-
-
-`String s1="abc";  `
-
-`String s2=s1.intern();  `
-
-`System.out.println(s1==s2);//true  `
+	String s1="abc";  
+	
+	String s2="abc";  
+	
+	System.out.println(s1==s2);//true  
+	
+	
+	String s1="abc";  
+	
+	String s2=new String("abc")  
+	
+	System.out.println(s1==s2);//false  
+	
+	
+	String s1="abc";  
+	
+	String s2=s1.intern();  
+	
+	System.out.println(s1==s2);//true  
 
 
 1，Java有一个初始时为空的字符串池，它由类 String 私有地维护。
@@ -1207,48 +1206,46 @@ Java为每一种基本数据类型提供类一个包装类：
 示例代码如下，编写名为ReplaceText类，用新的文本字符串代替旧的文本字符串，使用方法：java ReplaceText sourceFile targetFile oldString newString
 
 主要使用Scanner来读数据，用PrintWriter来写数据：
-
-01.import java.io.*;  
-02.import java.util.*;  
-03.  
-04.public class ReplaceText {  
-05.    public static void main(String[] args) throws Exception {  
-06.        // Check command line parameter usage  
-07.        if (args.length != 4) {  
-08.            System.out.println("Usage: java ReplaceText sourceFile targetFile oldStr newStr");  
-09.            System.exit(0);  
-10.        }  
-11.  
-12.        // Check if source file exists  
-13.        File sourceFile = new File(args[0]);  
-14.        if (!sourceFile.exists()) {  
-15.            System.out.println("Source file " + args[0] + " does not exist");  
-16.            System.exit(0);  
-17.        }  
-18.  
-19.        // Check if target file exists  
-20.        File targetFile = new File(args[1]);  
-21.        if (targetFile.exists()) {  
-22.            System.out.println("Target file " + args[1] + " already exists");  
-23.            System.exit(0);  
-24.        }  
-25.  
-26.        // Create input and output files  
-27.        Scanner input = new Scanner(sourceFile);  
-28.        PrintWriter output = new PrintWriter(targetFile);  
-29.  
-30.        while (input.hasNext()) {  
-31.            String s1 = input.nextLine();  
-32.            String s2 = s1.replaceAll(args[2], args[3]);  
-33.            output.println(s2);  
-34.        }  
-35.  
-36.        input.close();  
-37.        output.close();  
-38.    }  
-39.}  
-
-
+	import java.io.*;  
+	import java.util.*;  
+	  
+	public class ReplaceText {  
+	    public static void main(String[] args) throws Exception {  
+	        // Check command line parameter usage  
+	        if (args.length != 4) {  
+	            System.out.println("Usage: java ReplaceText sourceFile targetFile oldStr newStr");  
+	            System.exit(0);  
+	        }  
+	  
+	        // Check if source file exists  
+	        File sourceFile = new File(args[0]);  
+	        if (!sourceFile.exists()) {  
+	            System.out.println("Source file " + args[0] + " does not exist");  
+	            System.exit(0);  
+	        }  
+	  
+	        // Check if target file exists  
+	        File targetFile = new File(args[1]);  
+	        if (targetFile.exists()) {  
+	            System.out.println("Target file " + args[1] + " already exists");  
+	            System.exit(0);  
+	        }  
+	  
+	        // Create input and output files  
+	        Scanner input = new Scanner(sourceFile);  
+	        PrintWriter output = new PrintWriter(targetFile);  
+	  
+	        while (input.hasNext()) {  
+	            String s1 = input.nextLine();  
+	            String s2 = s1.replaceAll(args[2], args[3]);  
+	            output.println(s2);  
+	        }  
+	  
+	        input.close();  
+	        output.close();  
+	    }  
+	}  
+	
 ## 12，类的继承和多态
 
 
@@ -1263,27 +1260,26 @@ Java为每一种基本数据类型提供类一个包装类：
  【注】：一个类中如果定义了有参构造方法而没有重写无参构造方法，无参构造方法将失效。所以我们在定义类时，只要定义了有参构造方法，通常还要定义一个无参构造方法。
 
 4、子类覆盖父类的方法时，覆盖方法必须和被覆盖方法具有相同的方法名称、参数列表和返回值类型，且子类不能使用比父类中被覆盖方法更严格的访问权限。
-
-01.//基类Fruit  
-02.public class Fruit  
-03.{  
-04.    String id;       //1  
-05.    void show(){};   //2  
-06.}  
-07.//扩展类Apple  
-08.public class Apple extends Fruit  
-09.{  
-10.    String id;       //3  
-11.    void show(){};   //4  
-12.}  
-13.Apple apple = new Apple();//定义apple，类型：扩展类Apple；实例：扩展类Apple  
-14.Fruit fruit = apple;      //定义fruit，类型：基类fruit；  实例：扩展类Apple。  
-15.  
-16.fruit.id;     //1  
-17.apple.id      //3  
-18.fruit.show(); //4  
-19.apple.show(); //4  
-
+	//基类Fruit  
+	public class Fruit  
+	{  
+	    String id;       //1  
+	    void show(){};   //2  
+	}  
+	//扩展类Apple  
+	public class Apple extends Fruit  
+	{  
+	    String id;       //3  
+	    void show(){};   //4  
+	}  
+	Apple apple = new Apple();//定义apple，类型：扩展类Apple；实例：扩展类Apple  
+	Fruit fruit = apple;      //定义fruit，类型：基类fruit；  实例：扩展类Apple。  
+	  
+	fruit.id;     //1  
+	apple.id      //3  
+	fruit.show(); //4  
+	apple.show(); //4  
+	
 这说明： 
 
 父子同名，属性的调用：看实际类型。因为这是静态匹配的，在编译时就做好了。
@@ -1293,40 +1289,35 @@ Java为每一种基本数据类型提供类一个包装类：
 ### 12.2、Java中的对象转换和instanceof
 
 建议把变量声明为父类类型，这样可以接收任何子类类型的值。
+	Object object1 = new Circle();  
+	Object object2 = new Rectangle();  
+	display(object1);  
+	display(object2);  
+	      
+	public static void display(Object object)  
+	{  
+	    if(object instanceof Circle)  
+	    {  
+	        ((Circle)object).display();  
+	    }  
+	    else if (object instanceof Rectangle)  
+	    {  
+	        ((Rectangle)object).display();  
+	    }  
+	}  
 
-01.Object object1 = new Circle();  
-02.Object object2 = new Rectangle();  
-03.display(object1);  
-04.display(object2);  
-05.      
-06.public static void display(Object object)  
-07.{  
-08.    if(object instanceof Circle)  
-09.    {  
-10.        ((Circle)object).display();  
-11.    }  
-12.    else if (object instanceof Rectangle)  
-13.    {  
-14.        ((Rectangle)object).display();  
-15.    }  
-16.}  
+
 
 再比如，覆盖Circle中的equals方法： 
 
-
-
-
-[java] view plaincopy
-01.public boolean equals(Object o)  
-02.  {  
-03.      if(o instanceof Circle)  
-04.      {  
-05.          return radius == ((Circle)o).radius;  
-06.      }  
-07.      return  false;  
-08.  }  
-
-
+	public boolean equals(Object o)  
+	  {  
+	      if(o instanceof Circle)  
+	      {  
+	          return radius == ((Circle)o).radius;  
+	      }  
+	      return  false;  
+	  }  
 
 ## 13，Object类
 
@@ -1338,11 +1329,11 @@ _public boolean equals(Object obj) _
 
 比较当前对象与obj是否为同一对象，返回值：ture/false ,由于Object中如下示：
 
-`public boolean equals(Object obj){   `
+    public boolean equals(Object obj){   
 
-  `return （this == obj);  `
+       return （this == obj);  
 
-`}  `
+    }  
 
 所以Object的子类需要覆盖该方法。 
 
@@ -1350,9 +1341,9 @@ _public String toString() _
 
 返回当前对象的字符串表达形式：
 
-`public String toString() {  `
-`return getClass().getName() + "@" + Integer.toHexString(hashCode());  `
-`}  `
+    public String toString() {  
+    return getClass().getName() + "@" + Integer.toHexString(hashCode());  
+    }  
 
  
 _public native int hashCode() _
@@ -1428,17 +1419,17 @@ Java提供了一种很好的机制，用强制规定的形式来消除错误处�
 4、无论是否抛出异常，finally块封装的代码总能够在try块之后的某点执行。
  
 例子： 
-     `try { `
+     try { 
 
-         `return ;    `
+         return ;    
 
-     `} `
+     } 
 
-     `finally{ `
+     finally{ 
 
-         `System.out.print("You can't jump out of my hand!");    `
+         System.out.print("You can't jump out of my hand!");    
 
-     `} `
+     } 
 
 甚至你在try块内用return语句想跳过去都不可以！finally内的输出语句还是执行了！别想逃出我的手掌心！
  
@@ -1452,45 +1443,46 @@ printStackTrace ()继承自Throwable。
 8、异常的传播。在一个方法A中，如果一个异常没有得到处理，它就会被自动抛到调用A方法的B方法中。如果B方法也没有处理这个异常，他就会被继续依次向上抛，直到main方法。如果main也没有理会它，那么异常将导致JVM停止，程序就中止了。你被同学揍了，先去告诉老师。老师不理你你就去告诉教导处主任，教导处主任也不管那只能告诉校长，校长还不管！没有比他更大的了，于是你崩溃了，学业中止了……
 
 下面这段程序记录了悲惨的辍学历史： 
+	class ExceptionDemo { 
+	
+	        static void student() throws Exception{ 
+	
+	            teacher(); 
+	
+	        } 
+	
+	        static void teacher() throws Exception{ 
+	
+	            schoolmaster(); 
+	
+	        } 
+	
+	        static void schoolmaster() throws Exception{ 
+	
+	            throw new Exception(); 
+	
+	        } 
+	
+	        public static void main(String[] args) { 
+	
+	            try { 
+	
+	            student(); 
+	
+	        } 
+	
+	        catch (Exception e) { 
+	
+	            e.printStackTrace(); 
+	
+	        }   
+	
+	        } 
+	
+	    } 
+	
 
-    ` class ExceptionDemo { `
-
-         `static void student() throws Exception{ `
-
-             `teacher(); `
-
-         `} `
-
-         `static void teacher() throws Exception{ `
-
-             `schoolmaster(); `
-
-         `} `
-
-         `static void schoolmaster() throws Exception{ `
-
-             `throw new Exception(); `
-
-         `} `
-
-         `public static void main(String[] args) { `
-
-             `try { `
-
-             `student(); `
-
-         `} `
-
-         `catch (Exception e) { `
-
-             `e.printStackTrace(); `
-
-         `}   `
-
-         `} `
-
-     `} `
-
+   
 输出结果是： 
 
      java.lang.Exception 
@@ -1521,71 +1513,71 @@ Java在此处为什么这么设计呢？因为有另一种机制的存在，请�
 13、捕获或声明规则。如果在一个方法中抛出异常，你有两个选择：要么用catch子句捕获所有的异常，要么在方法中声明将要抛出的异常,否则编译器不会让你得逞的。 
 
 方案一：处理异常 
-     `void ex(){ `
+	void ex(){ 
+	
+	        try{ 
+	
+	            throw new Exception(); 
+	
+	        } catch (Exception e) { 
+	
+	            e.printStackTrace(); 
+	
+	        } 
+	
+	    } 
 
-         `try{ `
+    方案二：抛出去 
 
-             `throw new Exception(); `
+     void ex() throws Exception{ 
 
-         `} catch (Exception e) { `
+         throw new Exception(); 
 
-             `e.printStackTrace(); `
-
-         `} `
-
-     `} `
-
-方案二：抛出去 
-
-   `  void ex() throws Exception{ `
-
-         `throw new Exception(); `
-
-     `} `
+     } 
 
 比较一下行数就知道了，在代码的世界里推卸责任也是那么简单，一个throws关键字包含了多少人生哲理啊……现实生活中我们有很多角色，儿女、父母、学生、老师、老板、员工……每个人都占了几条。可是你能尽到所有责任吗？按照古代的孝道，父母尚在人世就不能远行。
  各种责任是有矛盾的，顾此失彼啊。 
 
 但是这条规则有个特例。一个继承自Exception名为RuntimeException的子类，也就是运行时异常，不受上述规则的限制。下面的代码完全能编译，只不过调用之后在运行时会抛出异常。 
 
-     `void ex(){ `
+     void ex(){ 
 
-         `throw new RuntimeException(); `
+         throw new RuntimeException(); 
 
-     `} `
+     } 
 
  14、throw和thrwos关键字。throw用在方法体中抛出异常，后面是一个具体的异常对象。throws用在方法参数列表括号的后面，用来声明此方法会抛出的异常种类，后面跟着一个异常类。 
 
 15、非检查异常。RuntimeException、Error以及它们的子类都是非检查异常，不要求定义或处理非检查异常。Java2类库中有很多方法抛出检查异常，因此会常常编写异常处理程序来处理不是你编写的方法产生的异常。这种机制强制开发人员处理错误，使得Java程序更加健壮，安全。 
 
 16、自定义异常类型。觉得现有的异常无法描述你想抛出的异常，ok！Java允许你自定义异常类型，只需要继承Exception或者它的子类，然后换上有个性的名字。 
+	class NotEnoughMoney extends Exception { 
+	
+	        public NotEnoughMoney() {} 
+	
+	        public NotEnoughMoney(String msg) { super(msg); } 
+	
+	    } 
 
-     `class NotEnoughMoney extends Exception { `
-
-         `public NotEnoughMoney() {} `
-
-         `public NotEnoughMoney(String msg) { super(msg); } `
-
-     `} `
-
+   
 希望大家在生活里不要抛出类似的异常。 
 
 17、重新抛出异常。一个很无聊的话题，纯粹的语法研究，实际意义不大。当catch子句捕获到异常之后可以重新抛出，那么它所在的方法必须声明该异常。 
-     `void ex() throws Exception{ `
-
-         `try { `
-
-             `throw new Exception(); `
-
-         `} `
-
-         `catch (Exception mex) { `
-
-             `throw me; `
-
-         `}    `
-
-     `} `
+	void ex() throws Exception{ 
+	
+	         try { 
+	
+	             throw new Exception(); 
+	
+	         } 
+	
+	         catch (Exception mex) { 
+	
+	             throw me; 
+	
+	         }    
+	
+	     } 
 
 18、异常处理机制的效率。待补充…… 
 
@@ -1601,62 +1593,62 @@ Java在此处为什么这么设计呢？因为有另一种机制的存在，请�
 
 一、终止模型。输出出错信息而已，一旦用户手一抖眼一花你的代码就崩溃了 
 
-     `double number; `
+     double number; 
 
-     `String sNumber = ""; `
+     String sNumber = ""; 
 
-     `try { `
+     try { 
 
-         `BufferedReader bf = new BufferedReader(new InputStreamReader(System.in)); `
+         BufferedReader bf = new BufferedReader(new InputStreamReader(System.in)); 
 
-         `sNumber = bf.readLine(); `
+         sNumber = bf.readLine(); 
 
-         `number = Double.parseDouble(sNumber);    `
+         number = Double.parseDouble(sNumber);    
 
-     `} catch (IOException ioe) { `
+     } catch (IOException ioe) { 
 
-         `System.err.println("some IOException"); `
+         System.err.println("some IOException"); 
 
-     `} catch (NumberFormatException nfe) { `
+     } catch (NumberFormatException nfe) { 
 
-         `System.err.println(sNumber + " is Not a legal number!"); `
+         System.err.println(sNumber + " is Not a legal number!"); 
 
-     `} `
+     } 
 
-     `//System.out.println(number); `
+     //System.out.println(number); 
 
 
 二、恢复模型。小样！不输入正确的数据类型就别想离开！ 
 
-     `double number = 0; `
+     double number = 0; 
 
-     `String sNumber = ""; `
+     String sNumber = ""; 
 
-     `while(true){ `
+     while(true){ 
 
-         `try { `
+         try { 
 
-             `BufferedReader bf = new BufferedReader(new InputStreamReader(System.in)); `
+             BufferedReader bf = new BufferedReader(new InputStreamReader(System.in)); 
 
-             `sNumber = bf.readLine(); `
+             sNumber = bf.readLine(); 
 
-             `number = Double.parseDouble(sNumber); `
+             number = Double.parseDouble(sNumber); 
 
-             `break;    //如果代码能执行到这一行，就说明没有抛出异常 `
+             break;    //如果代码能执行到这一行，就说明没有抛出异常 
 
-         `} catch (IOException ioe) { `
+         } catch (IOException ioe) { 
 
-             `System.err.println("some IOException"); `
+             System.err.println("some IOException"); 
 
-         `} catch (NumberFormatException nfe) { `
+         } catch (NumberFormatException nfe) { 
 
-             `System.err.println(sNumber + " is Not a legal number!"); `
+             System.err.println(sNumber + " is Not a legal number!"); 
 
-         `} `
+         } 
 
-     `} `
+     } 
 
-     `System.out.println(number); `
+     System.out.println(number); 
 
 
 直到用户输入正确的信息才会被该代码放过。这是一种简单的恢复模型的实现，挺耐看的，我很喜欢！ 
@@ -1667,11 +1659,11 @@ Java在此处为什么这么设计呢？因为有另一种机制的存在，请�
 
 21、输出异常信息。捕捉到异常之后，通常我们会输出相关的信息，以便更加明确异常。 
 
-     `catch (Exception mex) { `
+     catch (Exception mex) { 
 
-         `System.err.println("caught a exception!"); `
+         System.err.println("caught a exception!"); 
 
-     `} `
+     } 
 
 用标准错误流System.err比System.out要好。因为System.out也许会被重定向，System.err则不会。
  
