@@ -395,41 +395,43 @@ String s=String.format("count is %d and amount is %f",5,45.22);
 ### 5.1、if条件语句
     if... 
 
-`if(test)  `
+<code>
+if(test)  
 
-`{  `
+{  
 
-    `...  `
+    ...  
 
-`}  `
+}  
+</code>
 
     if...else... 
 
 
-`if(test)  `
+if(test)  
 
-`{  `
+{  
 
-    `...  `
+    ...  
 
-`}  `
+}  
 
-`else  `
+else  
 
-`{  `
+{  
 
-    `...  `
+    ...  
 
-`}  `
+}  
 
 可简写为：变量 = 布尔表达式? 语句1:语句2;
      if...else if...else... 
 
-`if(test1)  `
+if(test1)  
 
-`{  `
+{  
 
-    `...  `
+    ...  
 
 `}  `
 
