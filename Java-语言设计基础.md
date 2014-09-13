@@ -1018,7 +1018,7 @@ length - 要复制的数组元素的数量。
 
 <script src="https://gist.github.com/fengxing888851/99d50865f982c7027c88.js"></script>
 
-![](https://gist.github.com/99d50865f982c7027c88.pibb)
+![](git@gist.github.com:99d50865f982c7027c88.git)
 
 01.public class Student  
 02.{  
