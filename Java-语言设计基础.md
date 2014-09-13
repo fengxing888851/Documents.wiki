@@ -120,8 +120,9 @@ Java是大小写敏感的。
 
 * 字符类型 char 
 * 布尔类型 boolean 
-* 数值类型 * 整数类型：byte ， short ， int ， long
-          * 浮点类型：float ， double
+* 数值类型 整数类型：byte ， short ， int ， long
+          
+          浮点类型：float ， double
         
 
 
