@@ -120,13 +120,15 @@ Java是大小写敏感的。
 
 * 字符类型 char 
 * 布尔类型 boolean 
-* 数值类型 整数类型：byte ， short ， int ， long
+* 数值类型 
+          
+          整数类型：byte ， short ， int ， long
           
           浮点类型：float ， double
         
 
 
-基本数据类型特点：
+**基本数据类型特点：**
 
 Java不是纯的面向对象的语言，不纯的地方就是这些基本数据类型不是对象。当然初期Java的运行速度很慢，基本数据类型能在一定程度上改善性能。如果你想编写纯的面向对象的程序，用包装器类是取代基本数据类型就可以了。
 
@@ -141,33 +143,37 @@ Java中也内置实现了一些高级的数据结构，比如堆栈、集合、�
 
 
 
-1、基本类型的存储空间固定：
+#### 1、基本类型的存储空间固定：
 
 byte--8位，short--16位，int--32位，long--64位，float--32位，double--64位。这六种数字类型都是有符号的。固定的存储空间正是Java可移植性、跨平台的原因之一！
-2、Java不是纯面向对象的：
+
+#### 2、Java不是纯面向对象的：
 
 基本类型的存在导致了Java OOP的不纯粹性。因为基本类型不是对象，一切皆对象是个小小的谎言。这是出于执行效率的权衡。
-3、整数类型范围计算公式：
+
+#### 3、整数类型范围计算公式：
+
 使用公式(-2)^(位数-1)次幂到2^(位数-1)次幂-1确定整数类型（byte、short、int、long）的范围。
 
 例如，byte范围是：(-2)^7~(2)^7-1即-128~127
-4、布尔类型范围：
+
+#### 4、布尔类型范围：
 
 char是16位Unicode字符或者说是16位无符号整数，范围从0到65535。即便如此，可以强制转换非法的数据，如：char c1 = (char) 10000;  char c2 = (char) -200;。可以从二进制存储的角度理解这点。
 
 
-5、浮点类型的科学表示法：
+#### 5、浮点类型的科学表示法：
 
 在数学中e代表自然对数（Math.E给出了double值），而在Java中e代表10的幂次。浮点型的数可以这样表示float f = 1e-27f; 代表1乘以10的负27次幂。
-6，浮点数的包装类：
+
+#### 6，浮点数的包装类：
+
 BigInteger支持任意精度的整数。BigDecimal支持任意精度的定点数。
 
 
+### 4.1 Java中的常量
 
-
-4.1 Java中的常量
-
-1、整数常量表示方法：  
+#### 1 、整数常量表示方法：  
 
 十进制
 
@@ -177,182 +183,195 @@ BigInteger支持任意精度的整数。BigDecimal支持任意精度的定点数
 
 长整形 ——以L(l)结尾
 
-2、浮点常量表示方法：
+#### 2、浮点常量表示方法：
 
-
-    单精度浮点数——后面加f(F)
+单精度浮点数——后面加f(F)
 
 双精度浮点数——后面加d(D) 
 
 
-
-注：
+**注：**
 
 a.小数常量的默认类型是double型，所以float类型常量后一定要加f(F)。
 
 b.浮点数常量可以用指数形式表示，如5.022e+23f 
 
-3、布尔常量表示方法：
+#### 3、布尔常量表示方法：
 
 true或false
-4、字符常量表示方法：
+
+#### 4、字符常量表示方法：
 
 由英文字母、数字、转义序列、特殊字符等的字符所表示，如'a'、'\t'等。
+
 Java中的字符占两个字节，是用Unicode码表示的，也可以使用'\u'加Unicode码值来表示对应字符，如'\u0027'。
-常用的转义字符有：
+
+**常用的转义字符有：**
 
 \r——表示回车
+
 \n——表示换行
+
 \t——表示制表符，相当于Tab键
+
 \b——表示退格键，相当于Back Space键
+
 \'——表示单引号
+
 \”——表示双引号
+
 \\——表示反斜杠“\”
 
-5、字符串常量表示方法：
+#### 5、字符串常量表示方法：
 
 字符串常量用双引号括起来。“A”是一个字符串，而‘A’是一个字符。
 
-6、null常量表示方法：
+#### 6、null常量表示方法：
 
 null常量表示对象的引用为空。
 
-7、自定义常量：
+#### 7、自定义常量：
+
+`final double PI=3.14159； ` 
 
 
+### 4.2 Java中的变量：
 
+**注意：**
 
-[java] view plaincopy
-01.final double PI=3.14159；  
+不要用字符$命名标示符，习惯上$只在机械地产生源码时使用。
 
+### 4.3 Java算数运算符：
 
-4.2 Java中的变量：
-
-注意：
-
-1、不要用字符$命名标示符，习惯上$只在机械地产生源码时使用。
-
-4.3 Java算数运算符：
-
-1、除法操作符（/）:
+#### 1、除法操作符（/）:
 
 整数除法的结果是整数，小数部分被舍去。例如，5/2得2而不是2.5；-5/2得-2而不是-2.5。
 
-2、求余操作符（%）:
+#### 2、求余操作符（%）:
 
 只有被除数是负数时，余数才是负的。例如，-7%3得-1。
 
-3、短路操作符：
+#### 3、短路操作符：
 
 ＆＆逻辑与　也叫做短路与　因为只要当前项为假，它就不往后判断了，直接认为表达式为假 
+
 ｜｜逻辑或　也叫做短路或　因为只要当前项为真，它也不往后判断了，直接认为表达式为真 
 
 
-4.4 数据类型之间的转换
-1、自动类型转换（隐式类型转换）条件：
- a.两种类型彼此兼容
+### 4.4 数据类型之间的转换
+
+#### 1、自动类型转换（隐式类型转换）条件：
+
+a.两种类型彼此兼容
+
 b.目标类型的取值范围要大于源类型
 
-2、强制类型转换（显示类型转换）格式：
+#### 2、强制类型转换（显示类型转换）格式：
 
 目标类型 常量 = （目标类型）值
-注：字符串可以使用加号“+”同其他的数据类型相连而形成一个新的字符串。
 
-3、字符串与Int型之间的转换：
+**注**：字符串可以使用加号“+”同其他的数据类型相连而形成一个新的字符串。
+
+#### 3、字符串与Int型之间的转换：
 
 
+`//将整数值（2）转换为字符串（"2")  `
 
+`String s = String.valueOf(2);  `
 
-[java] view plaincopy
-01.//将整数值（2）转换为字符串（"2")  
-02.String s = String.valueOf(2);  
-03.String ss = Integer.toString(2);  
-04.//将字符串（"2")转换为整数值（2）  
-05.int i = Integer.parseInt(s);  
+`String ss = Integer.toString(2);  `
+
+`//将字符串（"2")转换为整数值（2）  `
+
+`int i = Integer.parseInt(s);  `
 
 字符串与double型之间转换类似。 
 
-4.5 控制台输入与对话框输入
+### 4.5 控制台输入与对话框输入
 
-1、控制台输入：
+#### 1、控制台输入：
 
+`Scanner scanner = new Scanner(System.in);  `
 
+`int intValue = scanner.nextInt();  `
 
+`double doubleValue = scanner.nextDouble();  `
 
-[java] view plaincopy
-01.Scanner scanner = new Scanner(System.in);  
-02.int intValue = scanner.nextInt();  
-03.double doubleValue = scanner.nextDouble();  
-04.String string = scanner.next();  
+`String string = scanner.next(); ` 
 
-2、对话框输入：
+### 2、对话框输入：
  
+`import javax.swing.JOptionPane;  `
+
+`public class TestScanner {  `
+
+    `public static void main(String[] args) {  `
+
+        `String x="Welcome to Java!";  `
+
+        `String y="Display the message!";  `
+
+        `/* `
+
+         `*消息框输入 `
+
+         `*/  `
+
+        `//其中x是用于提示信息的字符串，y是用于对话框标题的字符串。  `
+
+        `String string = JOptionPane.showInputDialog(null,x,y,JOptionPane.QUESTION_MESSAGE);  `
+
+        `//其中x是用于提示信息的字符串。  `
+
+        `String string2= JOptionPane.showInputDialog(x);  `
+
+          
+        `/* `
+
+         `*消息框输出 `
+
+         `*/  `
+
+         `//其中x是所要显示的字符串，y是对话框的标题和字符串。  `
+
+         `JOptionPane.showMessageDialog(null,x,y,JOptionPane.INFORMATION_MESSAGE);  `
+
+         `//其中x是所要显示的字符串。  `
+
+         `JOptionPane.showMessageDialog(null,x);    `
+
+    `}  `
+
+`}  `
+   
+
+### 4.6 产生随机数0~9
+
+(int)(Math.random()*10)  
+
+### 4.7 Java的格式化输出
+
+**举例：**
+
+`int count = 5;  `
+
+`double amount = 45.65;  `
+
+`String s=String.format("count is %d and amount is %f",count,amount);    `
+
+`System.out.println(s);  `
 
 
-
-[java] view plaincopy
-01.import javax.swing.JOptionPane;  
-02.public class TestScanner {  
-03.    public static void main(String[] args) {  
-04.        String x="Welcome to Java!";  
-05.        String y="Display the message!";  
-06.        /* 
-07.         *消息框输入 
-08.         */  
-09.        //其中x是用于提示信息的字符串，y是用于对话框标题的字符串。  
-10.        String string = JOptionPane.showInputDialog(null,x,y,JOptionPane.QUESTION_MESSAGE);  
-11.        //其中x是用于提示信息的字符串。  
-12.        String string2= JOptionPane.showInputDialog(x);  
-13.          
-14.        /* 
-15.         *消息框输出 
-16.         */  
-17.         //其中x是所要显示的字符串，y是对话框的标题和字符串。  
-18.         JOptionPane.showMessageDialog(null,x,y,JOptionPane.INFORMATION_MESSAGE);  
-19.         //其中x是所要显示的字符串。  
-20.         JOptionPane.showMessageDialog(null,x);    
-21.    }  
-22.}  
-23.   
+**常用的格式描述符：** 
 
 
-
-
-4.6 产生随机数0~9
-
-
-
-
-[java] view plaincopy
-01.(int)(Math.random()*10)  
-
-
-
-4.7 Java的格式化输出
-
-举例：
-
-
-
-
-[cpp] view plaincopy
-01.int count = 5;  
-02.double amount = 45.65;  
-03.String s=String.format("count is %d and amount is %f",count,amount);    
-04.System.out.println(s);  
-
-
-常用的格式描述符： 
-
-
-
-描述符 输出 举例 
-%b 布尔值 true或false 
-%c 字符 ‘a’ 
-%d 十进制整数 200 
-%f 浮点数 45.6400000 
-%e 标准科学计数法形式的数 4.556000e+01 
-%s   字符串 “Java is cool” 
+    描述符     输出       举例 
+    %b       布尔值 true或false 
+    %c       字符 ‘a’ 
+    %d      十进制整数 200 
+    %f      浮点数 45.6400000 
+    %e 标准科学计数法形式的数 4.556000e+01 
+    %s   字符串 “Java is cool” 
 
 指定宽度和精度：
 
