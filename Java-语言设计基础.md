@@ -1018,7 +1018,7 @@ length - 要复制的数组元素的数量。
 
 ![](git@gist.github.com:99d50865f982c7027c88.git)
 
-public class Student  
+    public class Student  
 	{  
 	    private int id;  
 	    private BirthDate birthDate;  
