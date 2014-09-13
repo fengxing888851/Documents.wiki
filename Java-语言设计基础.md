@@ -24,50 +24,43 @@ c和java编程与执行的过程如下图所示：
 
 * java servlet: 是一种特殊的Java程序，可以在web服务器上运行，创建动态的web内容。【Java Server Pages(JSP)则可以在服务器端生成动态网页】 
 
-2，创建、编译和运行Java程序
+## 2，创建、编译和运行Java程序
 
 示例：
 
 `public class Welcome{  `
+
     `public static void main(String [] args){  `
+
         `System.out.println("welcome");  `
+
     `}  `
+
 `}  `
 
 
-创建：
+**创建：**
 
 将该文件保存为Welcome.java:注意文件名必须与公用类名完全相同，这里是public class Welcome，所以文件名必须是Welcome.java
 
-编译：
+**编译：**
 
 再将文件Welcome.java编译为Welcome.class: 
 
+`javac  Welcome.java  `
 
-
-
-[java] view plaincopy
-01.javac  Welcome.java  
-
-
-
-运行：
+**运行**：
 
 再执行字节码文件Welcome.class:
 
-
-
-
-[java] view plaincopy
-01.java   Welcome  
-
+`java   Welcome  `
 
 注意这里不再需要扩展名".class",JVM把命令的第一个参数当做文件名，如果写作 java  Welcome.class则实际上会去查找Welcome.class.class。
 
 
-3，Java语法特点
+## 3，Java语法特点
 
-大小写：
+**大小写：**
 
 Java是大小写敏感的。
 
@@ -75,48 +68,50 @@ Java是大小写敏感的。
 
 除了//和/*这两种注释，Java还支持一种称为Java文档注释的特殊注释，以/**开头，*/结尾，主要用于描述类、数据和方法，它可以通过JDK的javadoc命令转换为HTML文件。
 
+`/**Title: XXXX DRIVER 3.0 `
 
+`*Description: XXXX DRIVER 3.0 `
 
+`*Copyright: Copyright (c) 2003 `
 
-[java] view plaincopy
-01./**Title: XXXX DRIVER 3.0 
-02.*Description: XXXX DRIVER 3.0 
-03.*Copyright: Copyright (c) 2003 
-04.*Company:XXX 
-05.* 
-06.* @author Java Development Group 
-07.* @version 3.0 
-08.*/  
+`*Company:XXX `
 
+`* `
 
-命名习惯：
-1、包名中的字母一律小写。如：xxxyyyzzz。
-2、类名、接口名应使用名词，每个单词的首字母大写。如：XxxYyyZzz。
-3、方法名，第一个单词小写，后面每个单词的首字母大写。如：xxxYyyZzz。
-4、变量名，第一个单词小写，后面每个单词的首字母大写。如：xxxYyyZzz。
-5、常量名中的每个字母一律大写。如：XXX_YYY_ZZZ。 
+`* @author Java Development Group `
 
-JDK常用包：
-1、java.lang——包含一些Java语言的核心类，如String、Math、Thread、System、Integer类等。
-2、java.awt——包含构成抽象窗口工具集的多个类，用来构建和管理应用程序的图形用户界面（GUI）。
-3、java.applet——包含applet运行所需的一些类。
-4、java.net——包含执行与网络相关操作的类。
-5、java.io——包含能提供多种输入/输出功能的类。
-6、java.util——包含一些实用工具类。
+`* @version 3.0 `
 
-Java关键字：
-1、用于类和接口的声明：class, extends, implements, interface
- 2、包引入和包声明：import, package
- 3、数据类型：byte, boolean, char, double, int, long, float, short
- 4、某些数据类型的可选值：flase, ture, null
- 5、流程控制：break, case, continue, default, do, else, for, if, return, switch, while
- 6、异常处理：catch, finally, throw, throws, try
- 7、修饰符：abstract, final, native, private, protected, public, static, synchronilzed, transient, volatitle
- 8、操作符：instanceof
- 9、创建对象: new
- 10、引用：this, supper
- 11、方法返回类型：void
- 12、保留字：const, goto
+`*/  `
+
+**命名习惯：**
+* 1、包名中的字母一律小写。如：xxxyyyzzz。
+* 2、类名、接口名应使用名词，每个单词的首字母大写。如：XxxYyyZzz。
+* 3、方法名，第一个单词小写，后面每个单词的首字母大写。如：xxxYyyZzz。
+* 4、变量名，第一个单词小写，后面每个单词的首字母大写。如：xxxYyyZzz。
+* 5、常量名中的每个字母一律大写。如：XXX_YYY_ZZZ。 
+
+**JDK常用包：**
+* 1、java.lang——包含一些Java语言的核心类，如String、Math、Thread、System、Integer类等。
+* 2、java.awt——包含构成抽象窗口工具集的多个类，用来构建和管理应用程序的图形用户界面（GUI）。
+* 3、java.applet——包含applet运行所需的一些类。
+* 4、java.net——包含执行与网络相关操作的类。
+* 5、java.io——包含能提供多种输入/输出功能的类。
+* 6、java.util——包含一些实用工具类。
+
+**Java关键字：**
+*  1、用于类和接口的声明：class, extends, implements, interface
+*  2、包引入和包声明：import, package
+*  3、数据类型：byte, boolean, char, double, int, long, float, short
+*  4、某些数据类型的可选值：flase, ture, null
+*  5、流程控制：break, case, continue, default, do, else, for, if, return, switch, while
+*  6、异常处理：catch, finally, throw, throws, try
+*  7、修饰符：abstract, final, native, private, protected, public, static, synchronilzed, transient, volatitle
+*  8、操作符：instanceof
+*  9、创建对象: new
+*  10、引用：this, supper
+*  11、方法返回类型：void
+*  12、保留字：const, goto
 
 
 
