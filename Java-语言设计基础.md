@@ -1175,43 +1175,41 @@ java字符串String的实例方法intern()【也叫字符串扣留】就是为�
 字符串与Int型之间的转换：
 
 
-01.//将整数值（2）转换为字符串（"2")  
-02.String s = String.valueOf(2);  
-03.String ss = Integer.toString(2);  
-04.//将字符串（"2")转换为整数值（2）  
-05.int i = Integer.parseInt(s);  
+`//将整数值（2）转换为字符串（"2")  `
+
+`String s = String.valueOf(2);  `
+
+`String ss = Integer.toString(2);  `
+
+`//将字符串（"2")转换为整数值（2）  `
+
+`int i = Integer.parseInt(s);  `
 
 字符串与double型之间转换类似。
 
 
-10，基本数据类型的包装类
+## 10，基本数据类型的包装类
 
 Java为每一种基本数据类型提供类一个包装类：
 
-
-
-基本类型 包装类 
-char Character 
-boolean  Boolean 
-byte Byte 
-short Short 
-int Int 
-long Long 
-float Float 
-double  Double 
+        基本类型         包装类 
+         char          Character 
+         boolean       Boolean 
+         byte          Byte 
+         short         Short 
+         int           Int 
+         long          Long 
+         float         Float 
+         double        Double 
 
 
 
-11，文本I/O
+## 11，文本I/O
 
 示例代码如下，编写名为ReplaceText类，用新的文本字符串代替旧的文本字符串，使用方法：java ReplaceText sourceFile targetFile oldString newString
 
 主要使用Scanner来读数据，用PrintWriter来写数据：
 
-
-
-
-[java] view plaincopy
 01.import java.io.*;  
 02.import java.util.*;  
 03.  
@@ -1253,22 +1251,21 @@ double  Double
 39.}  
 
 
+## 12，类的继承和多态
 
 
+### 12.1、Java中继承的特点
 
-12，类的继承和多态
-
-
-12.1、Java中继承的特点
 1、使用extends关键字表示继承，通过继承可以简化类的定义。
+
 2、Java只支持单继承，可以有多重继承。
+
 3、子类继承父类所有的成员变量和成员方法，但不继承父类的构造方法。在子类的构造方法中可以显示用super( args )调用父类的构造方法，如果子类的构造方法中没有显示的调用父类的构造方法，也没有使用this关键字调用重载的其他构造方法，则在产生子类的实例对象时，系统默认调用父类无参数的构造方法，相当于系统默认调用了一次super()。
+
  【注】：一个类中如果定义了有参构造方法而没有重写无参构造方法，无参构造方法将失效。所以我们在定义类时，只要定义了有参构造方法，通常还要定义一个无参构造方法。
+
 4、子类覆盖父类的方法时，覆盖方法必须和被覆盖方法具有相同的方法名称、参数列表和返回值类型，且子类不能使用比父类中被覆盖方法更严格的访问权限。
 
-
-
-[java] view plaincopy
 01.//基类Fruit  
 02.public class Fruit  
 03.{  
@@ -1295,14 +1292,10 @@ double  Double
 
 父子同名，方法的调用：看声明类型。因为这是动态绑定的（多态性），需要看实际对象。
 
-12.2、Java中的对象转换和instanceof
+### 12.2、Java中的对象转换和instanceof
 
 建议把变量声明为父类类型，这样可以接收任何子类类型的值。
 
-
-
-
-[java] view plaincopy
 01.Object object1 = new Circle();  
 02.Object object2 = new Rectangle();  
 03.display(object1);  
@@ -1337,246 +1330,359 @@ double  Double
 
 
 
-13，Object类
+## 13，Object类
+
 Java中所有类（包括用户自己定义的类）都自动继承Object类，即Object类是所有类的父类。
 
-13.1，Object中常用方法
+### 13.1，Object中常用方法
 
+_public boolean equals(Object obj) _
 
-public boolean equals(Object obj) 比较当前对象与obj是否为同一对象，返回值：ture/false
-由于Object中如下示：
+比较当前对象与obj是否为同一对象，返回值：ture/false ,由于Object中如下示：
 
+`public boolean equals(Object obj){   `
 
+  `return （this == obj);  `
 
-[java] view plaincopy
-01.public boolean equals(Object obj){   
-02.  return （this == obj);  
-03.}  
+`}  `
 
 所以Object的子类需要覆盖该方法。 
-public String toString() 返回当前对象的字符串表达形式：
 
+_public String toString() _
 
+返回当前对象的字符串表达形式：
 
-[java] view plaincopy
-01.public String toString() {  
-02.return getClass().getName() + "@" + Integer.toHexString(hashCode());  
-03.}  
+`public String toString() {  `
+`return getClass().getName() + "@" + Integer.toHexString(hashCode());  `
+`}  `
 
  
-public native int hashCode() 返回对象的Hash码，Hash码是标志对象的唯一值。
- 约定：若两个对象equals若返回的是true，则对象的散列码必须一致。
- 所以需要适当修改。
- 【注】native表示实现方法的程序设计语言不是Java。 
-protected void finalize()throws Throwable 对象销毁时被调用。
- 这是Java虚拟机调用的，在自己的程序中不用书写任何调用该方法的代码。 
-protected native Object clone() throws CloneNotSupportedException; 创建并返回此对象的一个副本.
-所有要进行"克隆"的对象所属的类必须实现java.lang.Cloneable接口. 
-public final native Class<?> getClass();; 返回此时的Java的运行时类，这是Java反射机制的一个应用。
- 一个类在使用时必须先装入。
-Java虚拟机在装入类时，创建一个包含类信息的对象。
- 这个对象时Java.lang.Class的一个实例，它描述有关类的信息。 
+_public native int hashCode() _
+
+返回对象的Hash码，Hash码是标志对象的唯一值。
+
+约定：若两个对象equals若返回的是true，则对象的散列码必须一致。 所以需要适当修改。
+ 
+【注】native表示实现方法的程序设计语言不是Java。 
+
+_protected void finalize()throws Throwable _
+
+对象销毁时被调用。这是Java虚拟机调用的，在自己的程序中不用书写任何调用该方法的代码。 
+
+_protected native Object clone() throws_
+_CloneNotSupportedException; _
+
+创建并返回此对象的一个副本.所有要进行"克隆"的对象所属的类必须实现java.lang.Cloneable接口. 
+
+_public final native Class<?> getClass();; _
+
+返回此时的Java的运行时类，这是Java反射机制的一个应用。一个类在使用时必须先装入。Java虚拟机在装入类时，创建一个包含类信息的对象。这个对象时Java.lang.Class的一个实例，它描述有关类的信息。 
+
 Reflection是Java 程序开发语言的特征之一，它允许运行中的 Java 程序对自身进行检查，或者说"自审"，并能直接操作程序的内部属性。例如，使用它能获得 Java 类中各成员的名称并显示出来。 Java 的这一能力在实际应用中也许用得不是很多，但是在其它的程序设计语言中根本就不存在这一特性。例如，Pascal、C 或者 C++ 中就没有办法在程序中获得函数定义相关的信息。
 
 这里只简略减少Class类。
 
 
 
+## 21，抽象类与接口
 
+**抽象类**
+
+* 1、抽象类——包含抽象方法的类就叫做抽象类。一个抽象类中可以有一个或多个抽象方法。
+* 2、抽象方法的写法：abstract 返回值类型 抽象方法名 （参数列表）
+* 3、抽象方法用abstract关键字修饰，只需要声明不需要实现。带有抽象方法的类必须也用abstract声明为抽象类。
+* 4、抽象类不能被实例化，其子类必须覆盖所有的抽象方法后才能被实例化，否则其子类也还是抽象类。
  
+**接口**
 
-
-
-
-
-
-21，抽象类与接口
-
-抽象类
-1、抽象类——包含抽象方法的类就叫做抽象类。一个抽象类中可以有一个或多个抽象方法。
-2、抽象方法的写法：abstract 返回值类型 抽象方法名 （参数列表）
-3、抽象方法用abstract关键字修饰，只需要声明不需要实现。带有抽象方法的类必须也用abstract声明为抽象类。
-4、抽象类不能被实例化，其子类必须覆盖所有的抽象方法后才能被实例化，否则其子类也还是抽象类。
+* 1、接口是一种特殊的抽象类，其中只包含常量和方法的定义，而没有变量和方法的实现。
+* 2、接口中定义的变量是全局静态常量，默认是用public static final标记的。
+* 3、接口可以继承接口。如果一个类只实现了接口中定义的部分方法，那么这个类是抽象类。
+* 4、一个类可以在继承一个父类的同时实现一个或多个接口，此时extends关键字必须位于implements关键字之前。
+* 5、设计接口的目的是为了让类不必受限于单一继承的关系，而可以灵活的同时继承一些共有的特性，从而达到多重继承的目的。
  
-接口
-1、接口是一种特殊的抽象类，其中只包含常量和方法的定义，而没有变量和方法的实现。
-2、接口中定义的变量是全局静态常量，默认是用public static final标记的。
-3、接口可以继承接口。如果一个类只实现了接口中定义的部分方法，那么这个类是抽象类。
-4、一个类可以在继承一个父类的同时实现一个或多个接口，此时extends关键字必须位于implements关键字之前。
-5、设计接口的目的是为了让类不必受限于单一继承的关系，而可以灵活的同时继承一些共有的特性，从而达到多重继承的目的。
- 
-对象的多态性
-1、子类能够自动转换为父类类型。如：Bird b = new Bird();  Animal a = b;
- 2、父类转换为子类需要进行强制类型转换，强制类型转换的前提是需要提前知道要转换的父类引用类型对象的本来面目确实是子类类型的。
-3、可以使用instanceof操作符判断一个类是否实现了某个接口，或用来判断一个实例对象是否属于某个类。其语法格式为：对象 
+**对象的多态性**
+
+* 1、子类能够自动转换为父类类型。如：Bird b = new Bird();  Animal a = b;
+* 2、父类转换为子类需要进行强制类型转换，强制类型转换的前提是需要提前知道要转换的父类引用类型对象的本来面目确实是子类类型的。
+* 3、可以使用instanceof操作符判断一个类是否实现了某个接口，或用来判断一个实例对象是否属于某个类。其语法格式为：对象instanceof 类（或接口）
+* 4、Object类是Java类层中的最高层类，是所有类的超类。自定义类中必须覆盖Object类的equals方法，否则调用的是Object类的equals方法。
 
 
-instanceof 类（或接口）
-4、Object类是Java类层中的最高层类，是所有类的超类。自定义类中必须覆盖Object类的equals方法，否则调用的是Object类的equals方法。
-
-
-
-
-
-22，异常处理
+## 22，异常处理
 
 软件开发中一个古老的说法是：80%的工作使用20%的时间。80%是指检查和处理错误所付出的努力。在许多语言中，编写检查和处理错误的程序代码很乏味，并使应用程序代码变得冗长。原因之一就是它们的错误处理方式不是语言的一部分。尽管如此，错误检测和处理仍然是任何健壮应用程序最重要的组成部分。 
+
 Java提供了一种很好的机制，用强制规定的形式来消除错误处理过程中随心所欲的因素：异常处理。它的优秀之处在于不用编写特殊代码检测返回值就能很容易地检测错误。而且它让我们把异常处理代码明确地与异常产生代码分开，代码变得更有条理。异常处理也是Java中唯一正式的错误报告机制。 
 
 
 第一部分    异常 
 
 1、抛出异常。所有的标准异常类都有两个构造器：一个是缺省构造器，一个是带参数的构造器，以便把相关信息放入异常对象中。 
+     
      throw new NullPointerException(); 
      throw new NullPointerException("t = null"); 
- 2、如果有一个或者多个catch块，则它们必须紧跟在try块之后，而且这些catch块必须互相紧跟着，不能有其他任何代码。C++没有这样的限制，所以C++的异常处理处理不好就会写得很乱，抛来拋去的。 
+
+2、如果有一个或者多个catch块，则它们必须紧跟在try块之后，而且这些catch块必须互相紧跟着，不能有其他任何代码。C++没有这样的限制，所以C++的异常处理处理不好就会写得很乱，抛来拋去的。
+ 
 3、使用try块把可能出现异常的代码包含在其中，这么做的好处是：处理某种指定的异常的代码，只需编写一次。作业没写完的同学到走廊罚站去，这符合我们处理问题的方式，不用挨个地告诉。 
-4、无论是否抛出异常，finally块封装的代码总能够在try块之后的某点执行。 
+
+4、无论是否抛出异常，finally块封装的代码总能够在try块之后的某点执行。
+ 
 例子： 
-     try { 
-         return ;    
-     } 
-     finally{ 
-         System.out.print("You can't jump out of my hand!");    
-     } 
-甚至你在try块内用return语句想跳过去都不可以！finally内的输出语句还是执行了！别想逃出我的手掌心！ 
+     `try { `
+
+         `return ;    `
+
+     `} `
+
+     `finally{ `
+
+         `System.out.print("You can't jump out of my hand!");    `
+
+     `} `
+
+甚至你在try块内用return语句想跳过去都不可以！finally内的输出语句还是执行了！别想逃出我的手掌心！
+ 
 5、catch块和finally块是可选的，你可以只使用try。但是这么做有意思吗？ 
+
 6、推卸责任。Java允许你推卸责任，没有必要从相应的try块为每个可能的异常都编写catch子句。Java2类库中很多方法都会抛出异常，就是是把异常处理的权限交给了我们用户。毕竟，Java不知道你的自行车被偷了之后，你会去报案还是会忍气吞声自认倒霉，或者偷别人的自行车。我们需要这种处理异常的自由度。 
+
 7、调用栈。调用栈是程序执行以访问当前方法的方法链。被调用的最后一个方法在栈的顶部，它将被最先执行完毕，然后弹出；第一个调用方法位于底部，也就是 main函数。在catch子句中使用printStackTrace()方法打调用栈信息是比较常用的定位异常的方法。
 printStackTrace ()继承自Throwable。 
+
 8、异常的传播。在一个方法A中，如果一个异常没有得到处理，它就会被自动抛到调用A方法的B方法中。如果B方法也没有处理这个异常，他就会被继续依次向上抛，直到main方法。如果main也没有理会它，那么异常将导致JVM停止，程序就中止了。你被同学揍了，先去告诉老师。老师不理你你就去告诉教导处主任，教导处主任也不管那只能告诉校长，校长还不管！没有比他更大的了，于是你崩溃了，学业中止了……
+
 下面这段程序记录了悲惨的辍学历史： 
-     class ExceptionDemo { 
-         static void student() throws Exception{ 
-             teacher(); 
-         } 
-         static void teacher() throws Exception{ 
-             schoolmaster(); 
-         } 
-         static void schoolmaster() throws Exception{ 
-             throw new Exception(); 
-         } 
-         public static void main(String[] args) { 
-             try { 
-             student(); 
-         } 
-         catch (Exception e) { 
-             e.printStackTrace(); 
-         }         
-         } 
-     } 
+
+    ` class ExceptionDemo { `
+
+         `static void student() throws Exception{ `
+
+             `teacher(); `
+
+         `} `
+
+         `static void teacher() throws Exception{ `
+
+             `schoolmaster(); `
+
+         `} `
+
+         `static void schoolmaster() throws Exception{ `
+
+             `throw new Exception(); `
+
+         `} `
+
+         `public static void main(String[] args) { `
+
+             `try { `
+
+             `student(); `
+
+         `} `
+
+         `catch (Exception e) { `
+
+             `e.printStackTrace(); `
+
+         `}   `
+
+         `} `
+
+     `} `
+
 输出结果是： 
-java.lang.Exception 
-     at ExceptionDemo.schoolmaster(ExceptionDemo.java:9) 
-     at ExceptionDemo.teacher(ExceptionDemo.java:6) 
-     at ExceptionDemo.student(ExceptionDemo.java:3) 
-     at ExceptionDemo.main(ExceptionDemo.java:13) 
+
+     java.lang.Exception 
+          at ExceptionDemo.schoolmaster(ExceptionDemo.java:9) 
+          at ExceptionDemo.teacher(ExceptionDemo.java:6) 
+          at ExceptionDemo.student(ExceptionDemo.java:3) 
+          at ExceptionDemo.main(ExceptionDemo.java:13) 
+
 可以看出函数的调用栈，一级一级地哭诉…… 
+
 9、异常的层次结构及Error。 
          Object 
          Throwable 
      Error        Exception 
+
  Throwable继承自Object，Error和Exception继承自Throwable。Error比较特殊，它对应于我们常说的不可抗拒的外力，房屋中介的合同上总有一条，如遇不可抗拒的外力本合同中止，返还乙方押金。我不安地问：不可抗拒的外力指什么？中介回答：比如战争、彗星撞击地球等。
+
  对Java来说Error是指JVM内存耗尽等这类不是程序错误或者其他事情引起的特殊情况。一般地，程序不能从Error中恢复，因此你可以能眼睁睁地看着程序崩溃而不必责怪自己。严格来讲，Error不是异常，因为它不是继承自Exception。 
-10、谁之错？一般地，异常不是我们程序员的错，不是程序设计上的缺陷。比如读取一个重要文件，这个文件被用户误删了；正上着网呢，网线被用户的宠物咬断了。为了程序的健壮性，我们尽量考虑出现可能性大的异常，并处理，但我们不能穷尽。 
+
+10、谁之错？一般地，异常不是我们程序员的错，不是程序设计上的缺陷。比如读取一个重要文件，这个文件被用户误删了；正上着网呢，网线被用户的宠物咬断了。为了程序的健壮性，我们尽量考虑出现可能性大的异常，并处理，但我们不能穷尽。
+ 
 11、异常的捕获之一。catch子句的参数是某种类型异常的对象，如果抛出的异常是该参数的子类，那么这个异常将被它捕获。也就是说被抛出的异常不会精确地寻找最匹配的捕获者（catch子句），只要是它的继承结构的直系上层就可以捕获它。 按照这个逻辑，catch(Exception e) 不就能捕获所有的异常吗？事实上，确实如此。但是一般地，不建议使用这种一站式的异常处理。因为这样就丢失了具体的异常信息，不能为某个具体的异常编写相应的异常处理代码，失去了异常处理的意义。从哲学角度来讲，具体问题要具体分析，能治百病的万能药一般都是无效的保健品。 
+
 Java在此处为什么这么设计呢？因为有另一种机制的存在，请看下条分解。 
+
 12、异常的捕获之二。当抛出一个异常时，Java试图寻找一个能捕获它的catch子句，如果没找到就会沿着栈向下传播。这个过程就是异常匹配。 Java规定：最具体的异常处理程序必须总是放在更普通异常处理程序的前面。这条规定再合理不过了，试想如果把catch(Exception e)放在最上面，那么下面的catch子句岂不是永远不能执行了？如果你非要把更普遍的异常处理放在前面，对不起，通不过编译！虽然编译器不会这样报错： “It is so stupid to do like that!”…… 
+
 13、捕获或声明规则。如果在一个方法中抛出异常，你有两个选择：要么用catch子句捕获所有的异常，要么在方法中声明将要抛出的异常,否则编译器不会让你得逞的。 
+
 方案一：处理异常 
-     void ex(){ 
-         try{ 
-             throw new Exception(); 
-         } catch (Exception e) { 
-             e.printStackTrace(); 
-         } 
-     } 
+     `void ex(){ `
+
+         `try{ `
+
+             `throw new Exception(); `
+
+         `} catch (Exception e) { `
+
+             `e.printStackTrace(); `
+
+         `} `
+
+     `} `
+
 方案二：抛出去 
-     void ex() throws Exception{ 
-         throw new Exception(); 
-     } 
+
+   `  void ex() throws Exception{ `
+
+         `throw new Exception(); `
+
+     `} `
+
 比较一下行数就知道了，在代码的世界里推卸责任也是那么简单，一个throws关键字包含了多少人生哲理啊……现实生活中我们有很多角色，儿女、父母、学生、老师、老板、员工……每个人都占了几条。可是你能尽到所有责任吗？按照古代的孝道，父母尚在人世就不能远行。
  各种责任是有矛盾的，顾此失彼啊。 
+
 但是这条规则有个特例。一个继承自Exception名为RuntimeException的子类，也就是运行时异常，不受上述规则的限制。下面的代码完全能编译，只不过调用之后在运行时会抛出异常。 
-     void ex(){ 
-         throw new RuntimeException(); 
-     } 
+
+     `void ex(){ `
+
+         `throw new RuntimeException(); `
+
+     `} `
+
  14、throw和thrwos关键字。throw用在方法体中抛出异常，后面是一个具体的异常对象。throws用在方法参数列表括号的后面，用来声明此方法会抛出的异常种类，后面跟着一个异常类。 
+
 15、非检查异常。RuntimeException、Error以及它们的子类都是非检查异常，不要求定义或处理非检查异常。Java2类库中有很多方法抛出检查异常，因此会常常编写异常处理程序来处理不是你编写的方法产生的异常。这种机制强制开发人员处理错误，使得Java程序更加健壮，安全。 
+
 16、自定义异常类型。觉得现有的异常无法描述你想抛出的异常，ok！Java允许你自定义异常类型，只需要继承Exception或者它的子类，然后换上有个性的名字。 
-     class NotEnoughMoney extends Exception { 
-         public NotEnoughMoney() {} 
-         public NotEnoughMoney(String msg) { super(msg); } 
-     } 
+
+     `class NotEnoughMoney extends Exception { `
+
+         `public NotEnoughMoney() {} `
+
+         `public NotEnoughMoney(String msg) { super(msg); } `
+
+     `} `
+
 希望大家在生活里不要抛出类似的异常。 
+
 17、重新抛出异常。一个很无聊的话题，纯粹的语法研究，实际意义不大。当catch子句捕获到异常之后可以重新抛出，那么它所在的方法必须声明该异常。 
-     void ex() throws Exception{ 
-         try { 
-             throw new Exception(); 
-         } 
-         catch (Exception mex) { 
-             throw me; 
-         }    
-     } 
- 18、异常处理机制的效率。待补充…… 
+     `void ex() throws Exception{ `
+
+         `try { `
+
+             `throw new Exception(); `
+
+         `} `
+
+         `catch (Exception mex) { `
+
+             `throw me; `
+
+         `}    `
+
+     `} `
+
+18、异常处理机制的效率。待补充…… 
+
 19、终止与恢复模型。异常处理理论上有两种模型： 
+
 一、终止模型。错误很关键且无法挽回，再执行下去也没意义，只能中止。“罗密欧，我们分手吧！”“好吧，朱丽叶！” 
+
 二、恢复模型。经过错误修正重新尝试调用原来出问题的方法。“罗密欧，我们分手吧！”“朱丽叶，我错了！请再原谅我一次吧！”“好的，再原谅你最后一次！” 
+
 显然我们更喜欢恢复模型，但在实际中，这种模式是不易实现和维护的。 
+
 例子：用户输入了非法的字符，分别按照两种模式处理 
+
 一、终止模型。输出出错信息而已，一旦用户手一抖眼一花你的代码就崩溃了 
-     double number; 
-     String sNumber = ""; 
-     try { 
-         BufferedReader bf = new BufferedReader(new InputStreamReader(System.in)); 
-         sNumber = bf.readLine(); 
-         number = Double.parseDouble(sNumber);    
-     } catch (IOException ioe) { 
-         System.err.println("some IOException"); 
-     } catch (NumberFormatException nfe) { 
-         System.err.println(sNumber + " is Not a legal number!"); 
-     } 
-     //System.out.println(number); 
+
+     `double number; `
+
+     `String sNumber = ""; `
+
+     `try { `
+
+         `BufferedReader bf = new BufferedReader(new InputStreamReader(System.in)); `
+
+         `sNumber = bf.readLine(); `
+
+         `number = Double.parseDouble(sNumber);    `
+
+     `} catch (IOException ioe) { `
+
+         `System.err.println("some IOException"); `
+
+     `} catch (NumberFormatException nfe) { `
+
+         `System.err.println(sNumber + " is Not a legal number!"); `
+
+     `} `
+
+     `//System.out.println(number); `
 
 
 二、恢复模型。小样！不输入正确的数据类型就别想离开！ 
-     double number = 0; 
-     String sNumber = ""; 
-     while(true){ 
-         try { 
-             BufferedReader bf = new BufferedReader(new InputStreamReader(System.in)); 
-             sNumber = bf.readLine(); 
-             number = Double.parseDouble(sNumber); 
-             break;    //如果代码能执行到这一行，就说明没有抛出异常 
-         } catch (IOException ioe) { 
-             System.err.println("some IOException"); 
-         } catch (NumberFormatException nfe) { 
-             System.err.println(sNumber + " is Not a legal number!"); 
-         } 
-     } 
-     System.out.println(number); 
+
+     `double number = 0; `
+
+     `String sNumber = ""; `
+
+     `while(true){ `
+
+         `try { `
+
+             `BufferedReader bf = new BufferedReader(new InputStreamReader(System.in)); `
+
+             `sNumber = bf.readLine(); `
+
+             `number = Double.parseDouble(sNumber); `
+
+             `break;    //如果代码能执行到这一行，就说明没有抛出异常 `
+
+         `} catch (IOException ioe) { `
+
+             `System.err.println("some IOException"); `
+
+         `} catch (NumberFormatException nfe) { `
+
+             `System.err.println(sNumber + " is Not a legal number!"); `
+
+         `} `
+
+     `} `
+
+     `System.out.println(number); `
 
 
 直到用户输入正确的信息才会被该代码放过。这是一种简单的恢复模型的实现，挺耐看的，我很喜欢！ 
 
 20、try、catch、finally内变量的作用域和可见性。 
+
 在try块内定义的变量，它在catch或者finally块内都是无法访问到的，并且在整个异常处理语句之外也是不可见的。 补充一点初始化：第一个例中最后一句被注释掉了。number是在运行时由用户输入而初始化的，但是在编译时刻并没有初始化，编译器会抱怨的。 
 
 21、输出异常信息。捕捉到异常之后，通常我们会输出相关的信息，以便更加明确异常。 
-     catch (Exception mex) { 
-         System.err.println("caught a exception!"); 
-     } 
-用标准错误流System.err比System.out要好。因为System.out也许会被重定向，System.err则不会。 
+
+     `catch (Exception mex) { `
+
+         `System.err.println("caught a exception!"); `
+
+     `} `
+
+用标准错误流System.err比System.out要好。因为System.out也许会被重定向，System.err则不会。
+ 
 22、更高级的话题我会补充上的，但是我的肚子抛出了Hungry异常，我必须catch然后调用eat()方法补充能量。昨晚的鱿鱼盖浇饭很好吃…
 
 
 
 读取配置文件：
 
-
-
-
-[java] view plaincopy
 01.package myapp.src;  
 02.  
 03.import java.io.IOException;  
@@ -1645,8 +1751,4 @@ Java在此处为什么这么设计呢？因为有另一种机制的存在，请�
 
 配置文件： 
 
-
-
-
-[java] view plaincopy
-01.endpoint=http://10.230.205.88:61085  
+`endpoint=http://10.230.205.88:61085  `
