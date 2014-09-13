@@ -1680,72 +1680,73 @@ Java在此处为什么这么设计呢？因为有另一种机制的存在，请�
 
 
 读取配置文件：
+	package myapp.src;  
+	  
+	import java.io.IOException;  
+	import java.util.Properties;  
+	  
+	/** 
+	 * @author xing.gexing E-mail:xing.gexing@aliyun-inc.com 
+	 * @version 创建时间：Oct 30, 2012 9:46:53 PM 类说明 
+	 */  
+	public class ReadConf {  
+	    private String filename;  
+	    private Properties properties;  
+	  
+	    /** 
+	     * @param args 
+	     */  
+	    public ReadConf() {  
+	        this.filename = "config.property";  
+	        this.properties = new Properties();  
+	        try {  
+	            properties.load(ReadConf.class.getResourceAsStream(filename));  
+	        } catch (IOException e) {  
+	            // TODO Auto-generated catch block  
+	            e.printStackTrace();  
+	        }  
+	    }  
+	  
+	    /** 
+	     * @return the filename 
+	     */  
+	    public String getFilename() {  
+	        return filename;  
+	    }  
+	  
+	    /** 
+	     * @param filename 
+	     *            the filename to set 
+	     */  
+	    public void setFilename(String filename) {  
+	        this.filename = filename;  
+	    }  
+	  
+	    /** 
+	     * @return the properties 
+	     */  
+	    public Properties getProperties() {  
+	        return properties;  
+	    }  
+	  
+	    /** 
+	     * @param properties 
+	     *            the properties to set 
+	     */  
+	    public void setProperties(Properties properties) {  
+	        this.properties = properties;  
+	    }  
+	  
+	    public static void main(String[] args) {  
+	        // TODO Auto-generated method stub  
+	        ReadConf readConf = new ReadConf();  
+	        System.out.println(readConf.getProperties().getProperty("endpoint"));  
+	  
+	    }  
+	  
+	}  
+	
 
-01.package myapp.src;  
-02.  
-03.import java.io.IOException;  
-04.import java.util.Properties;  
-05.  
-06./** 
-07. * @author xing.gexing E-mail:xing.gexing@aliyun-inc.com 
-08. * @version 创建时间：Oct 30, 2012 9:46:53 PM 类说明 
-09. */  
-10.public class ReadConf {  
-11.    private String filename;  
-12.    private Properties properties;  
-13.  
-14.    /** 
-15.     * @param args 
-16.     */  
-17.    public ReadConf() {  
-18.        this.filename = "config.property";  
-19.        this.properties = new Properties();  
-20.        try {  
-21.            properties.load(ReadConf.class.getResourceAsStream(filename));  
-22.        } catch (IOException e) {  
-23.            // TODO Auto-generated catch block  
-24.            e.printStackTrace();  
-25.        }  
-26.    }  
-27.  
-28.    /** 
-29.     * @return the filename 
-30.     */  
-31.    public String getFilename() {  
-32.        return filename;  
-33.    }  
-34.  
-35.    /** 
-36.     * @param filename 
-37.     *            the filename to set 
-38.     */  
-39.    public void setFilename(String filename) {  
-40.        this.filename = filename;  
-41.    }  
-42.  
-43.    /** 
-44.     * @return the properties 
-45.     */  
-46.    public Properties getProperties() {  
-47.        return properties;  
-48.    }  
-49.  
-50.    /** 
-51.     * @param properties 
-52.     *            the properties to set 
-53.     */  
-54.    public void setProperties(Properties properties) {  
-55.        this.properties = properties;  
-56.    }  
-57.  
-58.    public static void main(String[] args) {  
-59.        // TODO Auto-generated method stub  
-60.        ReadConf readConf = new ReadConf();  
-61.        System.out.println(readConf.getProperties().getProperty("endpoint"));  
-62.  
-63.    }  
-64.  
-65.}  
 
 配置文件： 
 
