@@ -29,13 +29,9 @@ c和java编程与执行的过程如下图所示：
 示例：
 
     public class Welcome{  
-
         public static void main(String [] args){  
-
             System.out.println("welcome");  
-
         } 
-
    }  
 
 
