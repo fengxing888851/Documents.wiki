@@ -24,36 +24,28 @@ t  开启目录树文件查找和过滤
 
     git clone https://github.com/fengxing888851/Hello.git
     git add README.md
-    git commit -m 'README for this project.
+    git commit -m 'README for this project.'
     git push origin master
 
 3.2 本地版本库
 
-`mkdir helloworld`
-
-`cd helloworld`
-
-`git init`
-
-`git add README.md`
-
-`git commit -m 'README for this project.'`
-
-`git remote add origin git@github.com:fengxing888851/Hello.git`  `# 为版本库添加主机名为origin的远程版本库`
-
-`git push -u origin master` `# -u参数，在推送成功后自动建立本地分支与远程版本库分支的追踪`
+    mkdir helloworld
+    cd helloworld
+    git init
+    git add README.md
+    git commit -m 'README for this project.'
+    git remote add origin git@github.com:fengxing888851/Hello.git  # 为版本库添加主机名为origin的远程版本库
+    git push -u origin master  # -u参数，在推送成功后自动建立本地分支与远程版本库分支的追踪
 
 #### git clone 
 
-`git clone <url> [<本地文件目录>]`  `# 目录如果不指定，则为当前目录。`
+    git clone <url> [<本地文件目录>]     # 目录如果不指定，则为当前目录。
 
 url
 
-`git@github.com:fengxing888851/Documents.git`    `##Documents为版本库（repositories）`
-
-`https://github.com/fengxing888851/Documents.git`
-
-`https://github.com/fengxing888851/Documents`
+    git@github.com:fengxing888851/Documents.git   ##Documents为版本库（repositories）
+    https://github.com/fengxing888851/Documents.git
+    https://github.com/fengxing888851/Documents
 
 ## 4 新建/删除分支
 
@@ -61,19 +53,15 @@ url
 
 查询分支 
 
-git branch -r   `### origin/HEAD  为版本库默认分支`
-
+git branch -r   `### origin/HEAD  为版本库默认分支`   
 git branch `### 为当前分支`
 
 添加文件
 
-`touch hello1`
-
-`git add hello1`   `### 可以是修改过的hello1文件 ， 删除文件git rm hello1 `  
-
-`git commit -m 'add hello1 for mark.'`
-
-`git push -u origin mybranch1`
+    touch hello1
+    git add hello1   ### 可以是修改过的hello1文件 ， 删除文件git rm hello1 ` 
+    git commit -m 'add hello1 for mark.'
+    git push -u origin mybranch1
 
 删除分支
 
@@ -93,13 +81,10 @@ _如果有版本库，git push/pull 都是基于版本库的_
 
 #### git remote ： 管理远程主机名
 
-`git remote` `### 列出所有远程主机`
-
-`git remote -v` `### 可以查看远程主机地址`
-
-`git remote show <主机名>` `### 查看主机详细信息`
-
-`git remote add/rm/rename <主机名> <url>` `### 添加/删除/重命名远程主机`
+    git remote ### 列出所有远程主机
+    git remote -v ### 可以查看远程主机地址
+    git remote show <主机名> ### 查看主机详细信息
+    git remote add/rm/rename <主机名> <url>    ### 添加/删除/重命名远程主机
 
 #### git fetch ： 远程主机更新取回本地
 
