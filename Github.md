@@ -13,8 +13,8 @@
 ## 2 含有目录树页面快捷键
 
 >？ 弹出快捷键窗口  
-w 弹出分支切换菜单  
-t 开启目录树文件查找和过滤  
+w  弹出分支切换菜单  
+t  开启目录树文件查找和过滤  
 
 ## 3 Repositories 初始化
 
@@ -22,13 +22,10 @@ t 开启目录树文件查找和过滤
 
 3.1 克隆版本库
 
-`git clone https://github.com/fengxing888851/Hello.git`
-
-`git add README.md`
-
-`git commit -m 'README for this project.'`
-
-`git push origin master`
+    git clone https://github.com/fengxing888851/Hello.git
+    git add README.md
+    git commit -m 'README for this project.
+    git push origin master
 
 3.2 本地版本库
 
