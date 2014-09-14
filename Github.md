@@ -90,6 +90,13 @@ _如果有版本库，git push/pull 都是基于版本库的_
 
     git fetch <主机名> [<分支名>]  ### 取回远程主机的分支
 
+```python
+def func():
+    pass
+if __name__ == '__main__':
+    #A comment
+    print 'hello world'
+```
 
 
 
