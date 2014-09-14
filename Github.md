@@ -49,12 +49,12 @@ url
 
 ## 4 新建/删除分支
 
-在本地版本库中，git checkout -b mybranch1   `### Switched to a new branch 'mybranch1'`
+在本地版本库中，`git checkout -b mybranch1`  `### Switched to a new branch 'mybranch1'`
 
 查询分支 
 
-git branch -r   `### origin/HEAD  为版本库默认分支`   
-git branch `### 为当前分支`
+    git branch -r      ### origin/HEAD  为版本库默认分支 
+    git branch    ### 为当前分支
 
 添加文件
 
@@ -65,19 +65,19 @@ git branch `### 为当前分支`
 
 删除分支
 
-git branch -D mybranch1 `###删除分支要切换到其他分支，且不能为默认分支（即HEAD默认分支）`
+    git branch -D mybranch1    ###删除分支要切换到其他分支，且不能为默认分支（即HEAD默认分支）
 
-git push origin ：mybranch1 `### 省略本地分支名，用空文件代替，删除指定的远程分支`
+    git push origin ：mybranch1     ### 省略本地分支名，用空文件代替，删除指定的远程分支
  
 #### git push : 将本地分支更新，推送到远程主机
 
 _如果有版本库，git push/pull 都是基于版本库的_
 
-`git push <远程主机名origin> <本地分支名> : [<远程分支名>]`
+    git push <远程主机名origin> <本地分支名> : [<远程分支名>]
 
 #### git pull 取回远程主机某个分支的更新，再与本地指定的分支合并
 
-`git pull <远程主机名origin> <远程分支名master> ： <本地分支名master or branch>`  `### 合并，冒号后省略`
+    git pull <远程主机名origin> <远程分支名master> ： <本地分支名master or branch>    ### 合并，冒号后省略
 
 #### git remote ： 管理远程主机名
 
@@ -88,7 +88,7 @@ _如果有版本库，git push/pull 都是基于版本库的_
 
 #### git fetch ： 远程主机更新取回本地
 
-`git fetch <主机名> [<分支名>]`  `### 取回远程主机的分支`
+    git fetch <主机名> [<分支名>]  ### 取回远程主机的分支
 
 
 
