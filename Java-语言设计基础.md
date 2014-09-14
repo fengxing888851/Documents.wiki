@@ -296,50 +296,48 @@ b.目标类型的取值范围要大于源类型
 `String string = scanner.next(); ` 
 
 ### 2、对话框输入：
- 
-`import javax.swing.JOptionPane;  `
-
-`public class TestScanner {  `
-
-    `public static void main(String[] args) {  `
-
-        `String x="Welcome to Java!";  `
-
-        `String y="Display the message!";  `
-
-        `/* `
-
-         `*消息框输入 `
-
-         `*/  `
-
-        `//其中x是用于提示信息的字符串，y是用于对话框标题的字符串。  `
-
-        `String string = JOptionPane.showInputDialog(null,x,y,JOptionPane.QUESTION_MESSAGE);  `
-
-        `//其中x是用于提示信息的字符串。  `
-
-        `String string2= JOptionPane.showInputDialog(x);  `
-
-          
-        `/* `
-
-         `*消息框输出 `
-
-         `*/  `
-
-         `//其中x是所要显示的字符串，y是对话框的标题和字符串。  `
-
-         `JOptionPane.showMessageDialog(null,x,y,JOptionPane.INFORMATION_MESSAGE);  `
-
-         `//其中x是所要显示的字符串。  `
-
-         `JOptionPane.showMessageDialog(null,x);    `
-
-    `}  `
-
-`}  `
-   
+ 	import javax.swing.JOptionPane;  
+	
+	public class TestScanner {  
+	
+	    public static void main(String[] args) {  
+	
+	        String x="Welcome to Java!";  
+	
+	        String y="Display the message!";  
+	
+	        /* 
+	
+	         *消息框输入 
+	
+	         */  
+	
+	        //其中x是用于提示信息的字符串，y是用于对话框标题的字符串。  
+	
+	        String string = JOptionPane.showInputDialog(null,x,y,JOptionPane.QUESTION_MESSAGE);  
+	
+	        //其中x是用于提示信息的字符串。  
+	
+	        String string2= JOptionPane.showInputDialog(x);  
+	
+	          
+	        /* 
+	
+	         *消息框输出 
+	
+	         */  
+	
+	         //其中x是所要显示的字符串，y是对话框的标题和字符串。  
+	
+	         JOptionPane.showMessageDialog(null,x,y,JOptionPane.INFORMATION_MESSAGE);  
+	
+	         //其中x是所要显示的字符串。  
+	
+	         JOptionPane.showMessageDialog(null,x);    
+	
+	    }  
+	
+	}  
 
 ### 4.6 产生随机数0~9
 
@@ -389,92 +387,56 @@ String s=String.format("count is %d and amount is %f",5,45.22);
 ## 5，Java语法之程序控制流程
 
 ### 5.1、if条件语句
-    if... 
+if... 
 
-<code>
-if(test)  
+    if(test)  
+    {  
+        ...  
+    }  
 
-{  
+if...else... 
 
-    ...  
-
-}  
-</code>
-
-    if...else... 
-
-
-if(test)  
-
-{  
-
-    ...  
-
-}  
-
-else  
-
-{  
-
-    ...  
-
-}  
+    if(test)  
+    {  
+        ...  
+    }  
+    else  
+    {  
+        ...  
+    }  
 
 可简写为：变量 = 布尔表达式? 语句1:语句2;
-     if...else if...else... 
+if...else if...else... 
 
-if(test1)  
-
-{  
-
-    ...  
-
-`}  `
-
-`else if(test2)  `
-
-`{  `
-
-    `...  `
-
-`}  `
-
-`else  `
-
-`{  `
-
-    `...  `
-
-`}  `
+   if(test1)  
+    {  
+        ...  
+    }  
+   else if(test2)  
+    {  
+        ...  
+    }  
+    else  
+    {  
+        ...  
+    }  
 
 
 ### 5.2、switch选择语句
 
-`switch(表达式)  `
-
-`{  `
-
-`case 取值1:  `
-
-    `语句块1;  `
-
-    `break;  `
-
-`...  `
-
-`case 取值n:  `
-
-    `语句块n;  `
-
-    `break;  `
-
-`default:  `
-
-    `语句块n+1;  `
-
-    `break;  `
-
-`}  `
+	switch(表达式)  
+	{  
+	case 取值1:  
+	    语句块1;  
+	    break;  
+	...  
+	case 取值n:  
+	    语句块n;  
+	    break;  
+	default:  
+	    语句块n+1;  
+	    break;  
+	}  
 
 语句从匹配处开始执行，直到遇到break语句或是达到switch语句的末端。这种情形称作向下贯通行为。
 
@@ -485,36 +447,24 @@ if(test1)
 
 
 ### 5.4、while循环语句
-
-`while(条件表达式)  `
-
-`{  `
-
-    `执行语句  `
-
-`}  `
-
+    while(条件表达式)  
+    {  
+        执行语句  
+    }  
 
 ### 5.5、do while循环语句
 
-`do{  `
-
-    `执行语句  `
-
-`}while(条件表达式);  `
-
+    do{  
+        执行语句  
+    }while(条件表达式);  
 
 ### 5.6、for循环语句
 
 
-`for(int i = 0; i<10;i++)  `
-
-`{  `
-
-    `执行语句  `
-
-`}  `
-
+    for(int i = 0; i<10;i++)  
+    {  
+        执行语句  
+    }  
 
 ### 5.7、增强for循环
 
@@ -531,31 +481,18 @@ for (循环变量类型 循环变量名称: 要被遍历的对象)
     b.无标号的continue语句的作用是跳过当前循环的剩余语句块，接着执行下一次循环。
     c.带标号的break或continue可以跳转到指定的循环层次语句位置。
 
-
-`outer:  `
-
-    `for(int i = 1; i<10; i++)  `
-
-    `{  `
-
-    `inner:  `
-
-        `for(int j = 1; j<10; j++)  `
-
-        `{  `
-
-            `if(i*j>50)  `
-
-                `break outer;  `
-
-                `//continue outer;  `
-
-            `System.out.println(i*j);  `
-
-        `}  `
-
-    `}  `
-
+	outer:  
+	    for(int i = 1; i<10; i++)  
+	    {  
+	    inner:  
+	        for(int j = 1; j<10; j++)  
+	        {  
+	            if(i*j>50)  
+	                break outer;  
+	                //continue outer;  
+	            System.out.println(i*j);  
+	        }  
+	    }  
 
 ## 6，Java语法之函数
 
@@ -563,15 +500,11 @@ for (循环变量类型 循环变量名称: 要被遍历的对象)
 
 #### 1、定义函数的格式
 
-` 返回值类型 函数名（参数类型 形式参数1，参数类型形式参数2，...）`
-
-`{`
-
-     `程序代码`
-
-    `return 返回值;`
-
- `}`
+    返回值类型 函数名（参数类型 形式参数1，参数类型形式参数2，...）
+    {
+         程序代码
+        return 返回值;
+     }
 
 #### 2、函数的重载
  
@@ -582,62 +515,37 @@ for (循环变量类型 循环变量名称: 要被遍历的对象)
 众所周知，java和C、C++中都不能通过值传递的方式实现两个整数的交换。
 
 即下面的函数是不能成功交换两个整数的：
-
-
-`public void swap1(int a,int b)  `
-
-`{   `
-
-    `//值参数传递不能实现交换两个整数  `
-
-    `int t;  `
-
-    `t = a;  `
-
-    `a = b;  `
-
-    `b = t;  `
-
-`}  `
-
+	
+    public void swap1(int a,int b)  
+	{   
+	    //值参数传递不能实现交换两个整数  
+	    int t;  
+	    t = a;  
+	    a = b;  
+	    b = t;  
+	}  
 
 在C++,可以通过引用或者指针来实现两个整数的交换，实质上是通过地址传递来实现两个整数的交换的。
 
-
-`//c++代码  `
-
-`void swap2(int &a,int &b)//引用传递   `
-
-`{  `
-
- `int temp;  `
-
- `temp = a;  `
-
- `a = b;  `
-
- `b = temp;  `
-
-`}  `
+    //c++代码  
+    void swap2(int &a,int &b)//引用传递   
+    {  
+     int temp;  
+     temp = a;  
+     a = b;  
+     b = temp;  
+    }  
 
 还可以通过指针来实现两个整数的交换
 
-`//C++代码  `
-
-`void swap2(int *a,int *b)//指针，地址传递   `
-
-`{  `
-
- `int temp;  `
-
- `temp = *a;  `
-
- `*a = *b;  `
-
- `* b = temp;  `
-
-`}  `
-
+	//C++代码  
+	void swap2(int *a,int *b)//指针，地址传递   
+	{  
+	 int temp;  
+	 temp = *a;  
+	 *a = *b;  
+	 * b = temp;  
+	}  
 
 那么java中又是如何实现两个整数的交换呢？
 
@@ -645,105 +553,62 @@ for (循环变量类型 循环变量名称: 要被遍历的对象)
 
 这是因为java中数组的传递是引用传递，如果一定要通过一个   method   来实现，下面的形式也许可以：
 
-
-`void  swap(int[]  a)   //传入数组，相当于引用传递  `
-
-`{   `
-
-    `if(a==null||a.length!=2)  `
-
-        `throw new IllegalArgumentException();  `
-
-         
-    `int temp=a[0];  `
-
-    `a[0]=a[1];  `
-
-    `a[1]=temp;  `
-
-`}   `
-
+	void  swap(int[]  a)   //传入数组，相当于引用传递  
+	{   
+	    if(a==null||a.length!=2)  
+	        throw new IllegalArgumentException();  
+	         
+	    int temp=a[0];  
+	    a[0]=a[1];  
+	    a[1]=temp;  
+	}   
 
 **方法2：**构造对象
 
 这也是因为对象是以引用传递方式：
-
-`class Num  `
-
-`{  `
-
-    `int value;  `
-
-`}  `
-  
-  
-`public class TestSwap   `
-
-`{  `
-
-    `public static void main(String args[])  `
-
-    `{  `
-
-        `Num a=new Num();  `
-
-        `Num b=new Num();  `
-
-        `a.value=12;  `
-
-        `b.value=234;  `
-
-        `System.out.println("a="+a.value+" b="+b.value);  `
-
-        `swap(a,b);  `
-
-        `System.out.println("a="+a.value+" b="+b.value);  `
-
-    `}  `
-
-    `public static void swap(Num a,Num b)  `
-
-    `{  `
-
-        `Num temp=new Num();  `
-
-        `temp.value=a.value;  `
-
-        `a.value=b.value;  `
-
-        `b.value=temp.value;  `
-
-    `}  `
-
-`}  `
-
+	class Num  
+	{  
+	    int value;  
+	}  
+	  
+	  
+	public class TestSwap   
+	{  
+	    public static void main(String args[])  
+	    {  
+	        Num a=new Num();  
+	        Num b=new Num();  
+	        a.value=12;  
+	        b.value=234;  
+	        System.out.println("a="+a.value+" b="+b.value);  
+	        swap(a,b);  
+	        System.out.println("a="+a.value+" b="+b.value);  
+	    }  
+	    public static void swap(Num a,Num b)  
+	    {  
+	        Num temp=new Num();  
+	        temp.value=a.value;  
+	        a.value=b.value;  
+	        b.value=temp.value;  
+	    }  
+	}  
+	
 而Integer不行， 
 
     1、Integer本身是值对象(value   object)，不能修改它的内容（初始化后不能改变其值）。实际上，串对象String都不能改变； 
     2、就算Integer本身可以修改，自动装箱、拆箱也不灵： 
 
-
-`void swap(Integer a,Integer b)    `
- 
-`{   交换ao和bo中的实际数据   }   `
-
-`int   a,b;   `
-
-`swap(a,b);   //   自动装箱机制生成了两个临时对象，不过调用返回时不能传回a和b。   `
-
-`最多只能这样：   `
-
-`Integer   a1=a;   `
-
-`Integer   b1=b;   `
-
-`swap(a1,b1);   `
-
-`a   =   a1;   `
-
-`b   =   b1;  `
-
-
+	void swap(Integer a,Integer b)    
+	 
+	{   交换ao和bo中的实际数据   }   
+	int   a,b;   
+	swap(a,b);   //   自动装箱机制生成了两个临时对象，不过调用返回时不能传回a和b。   
+	最多只能这样：   
+	Integer   a1=a;   
+	Integer   b1=b;   
+	swap(a1,b1);   
+	a   =   a1;   
+	b   =   b1;  
 
 ## 7，Java语法之数组
 
@@ -807,25 +672,17 @@ length - 要复制的数组元素的数量。
 
  另外：arraycopy方法没有给目标数组分配内存空间，复制前需要创建目标数组并给它分配内存。复制完成后，各自占有独立空间。 
 
+	//使用System中的静态方法arraycopy复制数组     
+	int[] targetArray = new int[sourceArray.length];  
+	System.arraycopy(sourceArray, 0, targetArray, 0, sourceArray.length);  
 
- `//使用System中的静态方法arraycopy复制数组     `
-
-`int[] targetArray = new int[sourceArray.length];  `
-
-`System.arraycopy(sourceArray, 0, targetArray, 0, sourceArray.length);   `
-
-    3.使用clone方法复制数组
- 
-`int[] targetArray = new int[sourceArray.length];  `
-
-`/*使用clone方法将int[]型数组,将sourceArray复制到targetArray `
-
-`*由于clone方法返回值的类型是对象Object,所以要使用（int[]）强制转换为int[] `
-
-`*/   `
-
-`targetArray = (int[])sourceArray.clone(); ` 
-
+3.使用clone方法复制数组
+	 
+	int[] targetArray = new int[sourceArray.length];  
+	/*使用clone方法将int[]型数组,将sourceArray复制到targetArray 
+	*由于clone方法返回值的类型是对象Object,所以要使用（int[]）强制转换为int[] 
+	*/   
+	targetArray = (int[])sourceArray.clone();  
 
 ### 7.5、数组作为形参
 
@@ -851,113 +708,59 @@ length - 要复制的数组元素的数量。
 ## 8，面向对象的概念
 
 ### 8.1、面向对象举例
-
-
-`//TestCircle.java  `
-
-`class Circle  `
-
-`{  `
-
-`    //---------------静态数据-----------------  `
-
-`    static int numOfObjects=0;   //静态数据  `
-
-`      `
-
-`    //---------------静态方法-----------------  `
-
-`    static int getNumOfObjects() //静态方法，其中只能使用静态数据，不能用实例变量radius  `
-
-`    {  `
-
-`        return numOfObjects;  `
-
-`    }  `
-
-`      `
-
-`    //---------------数据域-----------------  `
-
-`    double radius=1.0;  `
-
-`  `
-
-`      `
-
-`    //---------------构造方法1-----------------  `
-
-`    //类如果没有声明构造方法，类隐含声明一个方法体为空的无参构造方法，此称之为默认构造函数  `
-
-`    Circle()  `
-
-`    {  `
-
-`        numOfObjects++;  `
-
-`    }  `
-
-`  `
-
-`          `
-
-`    //---------------构造方法2-----------------  `
-
-`    //1，构造方法可以重载  `
-
-`    //2，构造方法无返回值,与类同名  `
-
-`    //3，构造方法的调用是在创建一个对象使用new操作符时进行的  `
-
-`2   //4，构造方法的作用是初始化对象  `
-
-`    Circle(double radius)  `
-
-`    {  `
-
-`        this.radius=radius;  `
-
-`        numOfObjects++;  `
-
-`    }  `
-
-`  `
-
-`  `
-
-`    double getArea()  `
-
-`    {  `
-
-`        return radius*radius*Math.PI;  `
-
-`    }  `
-
-`}  `
-
-`  `
-
-`//文件中唯一的公共类：包含main方法，与文件名同名，public。  `
-
-`public class Main  `
-
-`{  `
-
-`    public static void main(String args[])  `
-
-`    {  `
-
-`        Circle myCircle = new Circle(10);  `
-
-`        System.out.println(myCircle.getArea());  `
-
-`    }  `
-
-`}  `
-
-
+	//TestCircle.java  
+	class Circle  
+	{  
+	    //---------------静态数据-----------------  
+	    static int numOfObjects=0;   //静态数据  
+	      
+	    //---------------静态方法-----------------  
+	    static int getNumOfObjects() //静态方法，其中只能使用静态数据，不能用实例变量radius  
+	    {  
+	        return numOfObjects;  
+	    }  
+	      
+	    //---------------数据域-----------------  
+	    double radius=1.0;  
+	  
+	      
+	    //---------------构造方法1-----------------  
+	    //类如果没有声明构造方法，类隐含声明一个方法体为空的无参构造方法，此称之为默认构造函数  
+	    Circle()  
+	    {  
+	        numOfObjects++;  
+	    }  
+	  
+	          
+	    //---------------构造方法2-----------------  
+	    //1，构造方法可以重载  
+	    //2，构造方法无返回值,与类同名  
+	    //3，构造方法的调用是在创建一个对象使用new操作符时进行的  
+	2   //4，构造方法的作用是初始化对象  
+	    Circle(double radius)  
+	    {  
+	        this.radius=radius;  
+	        numOfObjects++;  
+	    }  
+	  
+	  
+	    double getArea()  
+	    {  
+	        return radius*radius*Math.PI;  
+	    }  
+	}  
+	  
+	//文件中唯一的公共类：包含main方法，与文件名同名，public。  
+	public class Main  
+	{  
+	    public static void main(String args[])  
+	    {  
+	        Circle myCircle = new Circle(10);  
+	        System.out.println(myCircle.getArea());  
+	    }  
+	}  
+		
 **注意：**
-
 
 1，可以把多个类放在一个文件中，但一个文件只能有一个公共类，且该公共类与文件名同名，包含main方法，如这里的TestCircle类。
 
