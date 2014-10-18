@@ -25,11 +25,11 @@ Password:  <==输入 VNC 的联机密码，这是建立 VNC 时所需要的
 Verify:    <==再输入一次相同的密码
 xauth:  creating new authority file /root/.Xauthority
 
-New 'www.centos.vbird:3 (root)' desktop is www.centos.vbird:3
+New 'vbird:3 (root)' desktop is www.centos.vbird:3
 
 Creating default startup script /root/.vnc/xstartup
 Starting applications specified in /root/.vnc/xstartup
-Log file is /root/.vnc/www.centos.vbird:3.log
+Log file is /root/.vnc/vbird:3.log
 
 [root@www ~]# netstat -tulnp | grep X
 tcp        0      0 0.0.0.0:5903   0.0.0.0:*      LISTEN      4361/Xvnc
@@ -77,8 +77,8 @@ _# Clean any existing files in /tmp/.X11-unix environment_
 _ExecStartPre=/bin/sh -c '/usr/bin/vncserver -kill %i > /dev/null 2>&1 || :'_
 _#ExecStart=/sbin/runuser -l <USER> -c "/usr/bin/vncserver %i"_
 _#PIDFile=/home/<USER>/.vnc/%H%i.pid_
-_ExecStart=/sbin/runuser -l srijan -c "/usr/bin/vncserver %i"_
-_PIDFile=/home/srijan/.vnc/%H%i.pid_
+_ExecStart=/sbin/runuser -l vbird -c "/usr/bin/vncserver %i"_
+_PIDFile=/home/vbird/.vnc/%H%i.pid_
 _ExecStop=/bin/sh -c '/usr/bin/vncserver -kill %i > /dev/null 2>&1 || :'_
 ```
 If you wish to add more users you would create a new vncserver@:#.service file and change the <USER> string to the new users.
