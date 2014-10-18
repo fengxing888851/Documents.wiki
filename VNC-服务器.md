@@ -192,7 +192,7 @@ VNCSERVERARGS[1]="-query localhost"
 
 我们也来实做一下吧 (在 CentOS 6.x 当中并没有 xorg.conf 这个配置文件喔！所以，如果你要使用这些数据的话， 恐怕得要自行使用 X -configure 去建置 xorg.conf 后，再挪到 /etc/X11/ 去，然后才改的到设定！)：
 
-···
+```
 [root@www ~]# yum install tigervnc-server-module
 [root@www ~]# vim /etc/X11/xorg.conf
 Section "Screen"
@@ -220,6 +220,6 @@ tcp        0      0 0.0.0.0:5900   0.0.0.0:*      LISTEN      7445/Xorg
 tcp        0      0 0.0.0.0:6000   0.0.0.0:*      LISTEN      7445/Xorg
 tcp        0      0 :::6000        :::*           LISTEN      7445/Xorg
 # 注意看喔！这几个 port 启动的 PID 都一样喔！所以会启动一个 port 5900 啰！
-···
+```
 
 之后你可以使用『 vncviewer 192.168.100.254 』来联机即可，不需要加上 :0 之类的埠口。 然后你可以看一下客户端与服务器端的图形接口，你会发现到两者移动鼠标时，两者的画面会同步运作喔！ 非常有趣呢！只不过这个动作还是只允许一条 VNC 联机，不能让所有客户端都连到 port 5900 ，这真是太可惜了！
