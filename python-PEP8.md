@@ -19,8 +19,6 @@
   <div class="skiptonav"><a href="#left-hand-navigation" accesskey="2"><img src="http://python.org/images/trans.gif" id="skiptonav" alt="skip to navigation" border="0" /></a></div>
   <div class="skiptonav"><a href="#content-body" accesskey="3"><img src="http://python.org/images/trans.gif" id="skiptocontent" alt="skip to content" border="0" /></a></div>
 
-      
--->
 
 <hr />
 <div class="contents topic" id="contents">
