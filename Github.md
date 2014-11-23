@@ -24,6 +24,7 @@ t  开启目录树文件查找和过滤
 
     git clone https://github.com/fengxing888851/Hello.git
     git add README.md
+    git add .   //（.）点表示当前目录下的所有内容，交给git管理，也就是提交到了git的本地仓库。
     git commit -m 'README for this project.'
     git push origin master
 
