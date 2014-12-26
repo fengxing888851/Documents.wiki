@@ -37,14 +37,17 @@ Typically, this occurs when you have run out of disk space. This could potential
 * Check your disk quota (quota) and disk space (df -k, du -sk). Delete unnecessary files, or
 * Your job may simply be too big to run on current hardware. Try using a smaller basis set.
 
-###Link 9999
+### Link 9999
 ----
 #### Description of Error
 
 At the end of your output, you get lines such as
+
     Error termination request processed by link 9999.
     Error termination via Lnk1e in /disc30/g98/l9999.exe.
+
 A few pages above, you get a line such as
+
     Maximum Force            0.020301     0.000450     NO 
     RMS     Force            0.007068     0.000300     NO 
     Maximum Displacement     0.078972     0.001800     NO 
@@ -56,13 +59,17 @@ A few pages above, you get a line such as
                        ----------------------------
                        ! Non-Optimized Parameters !
                        ! (Angstroms and Degrees)  !
+
 #### Explanation of Error
+
 This means that the Gaussian job terminated abnormally in some fashion. Typically, it means that a geometry optimization has not converged.
+
 #### Fixing the Error
 Geometry optimizations usually fail to converge for one of a few reasons.
 
 * If your initial starting structure is not good, then you should ask if you can provide a better starting structure, for example, one optimized at a lower level of theory. However, if it looks as if the structure is converging to what you want, as seen in your visualizer of choice, then one should restart the optimization from the last step, for example by using geom=allcheck in the route line, and it generally is a good idea to also use opt=CalcFC in these situations if it is not too expensive (say HF or DFT).
 * If your starting force constants matrix (Hessian) is poor, use a better one. This typically manifests itself when they vary a lot between levels, or if there is a large geometry change during the optimization. One can carry out a series of linked jobs (--Link1--). If you have a previous job, then usually Opt=ReadFC works well, but occasionally Opt=CalcFC, or rarely Opt=CalcAll are needed. In these cases, the forces are often converged, but the steps are not, and the final output will look like
+
              Item               Value     Threshold  Converged?
      Maximum Force            0.000401     0.000450     YES
      RMS     Force            0.000178     0.000300     YES
@@ -70,6 +77,7 @@ Geometry optimizations usually fail to converge for one of a few reasons.
      RMS     Displacement     0.003163     0.001200     NO 
 * Rarely, the coordinate system itself may be at fault. If z-matrix coordinates are being used, then in some cases, poor choices can be made, which result in angles, or three consecutive atoms of the four atoms used to define a torsion angle (dihedral angle) may be collinear (the angle is close to 0 or 180 degrees), which can give problems. In this case one can either formulate a better z-matrix or use the default redundant internal coordinates.
 * If these methods fail, another option would be to change the optimization method from the default to another type, such as opt=ef (if the number of variables is less than 50) or opt=gdiis (for floppy molecules).
+
 ### angle Alpha is outside the valid range of 0 to 180
 ----
 #### Description of Error
