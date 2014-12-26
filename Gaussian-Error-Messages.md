@@ -136,23 +136,31 @@ This typically happens when you try to retrieve something from the checkpoint fi
 #### Fixing the Error
 Don't ask for the information in the checkpoint file (i.e. re-calculate or type in what you need)
 ### End of file in GetChg
+
 ----
 
 #### Description of Error
 At the end of your output, you get a line such as
+
     Symbolic Z-matrix:
     End of file in GetChg.
     Error termination via Lnk1e in /disc30/g98/l101.exe.
     Job cpu time:  0 days  0 hours  0 minutes  0.5 seconds.
     File lengths (MBytes):  RWF=    6 Int=    0 D2E=    0 Chk=   11 Scr=    1
+
 #### Explanation of Error
 You have specified an input in which the charge/multiplicity line is required, but you forgot to put it in. Alternatively, you meant to read the charge/multiplicity from the checkpoint, but forgot to put geom=allcheck in the route section.
 #### Fixing the Error
 Put the charge/multiplicity line in, or put geom=allcheck in the route section.
+
 ### Change in point group or standard orientation
+
 ----
+
 #### Description of Error
+
 At the end of your output, you get a line such as
+
     Stoichiometry    CdH14O7(2+)
     Framework group  C2[C2(CdO),X(H14O6)]
     Deg. of freedom   30
@@ -162,30 +170,44 @@ At the end of your output, you get a line such as
     Error termination via Lnk1e in /disc30/g98/l202.exe.
     Job cpu time:  0 days  3 hours 35 minutes 40.8 seconds.
     File lengths (MBytes):  RWF=   58 Int=    0 D2E=    0 Chk=   19 Scr=    1
+
 #### Explanation of Error
+
 During the optimization process, either the standard orientation or the point group of the molecule has changed. If the former, a visualization program will show this as a sudden flipping of the structure (typically by 180 degrees). This error is a lot less common since Gaussian 03 was released.
+
 #### Fixing the Error
+
 * This can indicate that your z-matrix is not correctly specified, if you go from a point group (e.g C2v) to a subgroup of the point group (C2 or Cs or C1).
 * If the point group here is correct, it could indicate that your starting structure had too high symmetry and you should desymmetrize it.
 * (Rare) If the point group here is incorrect (of higher symmetry), then your z-matrix should be reformulated with more symmetry.
 * If you don't care about symmetry, then you could turn symmetry completely off.
 #### Unrecognized atomic symbol
 
-Description of Error
+#### Description of Error
+
 At the end of your output, you get a line such as
+
     General basis read from cards:  (6D, 7F)
     Unrecognized atomic symbol ic2 
     Error termination via Lnk1e in /disc30/g98/l301.exe.
     Job cpu time:  0 days  0 hours  0 minutes  1.6 seconds.
     File lengths (MBytes):  RWF=    6 Int=    0 D2E=    0 Chk=   12 Scr=    1
+
 #### Explanation of Error
+
 You are reading in a general basis set, but the atom specified (in the above example, ic2) does not match any standard atomic symbol. This can also happen in a link job if a previous step uses default coordinates (which wipes the z-matrix) and then you try to modify the z-matrix with geom=modify. The z-matrix variable section is ignored, but it may be attempted to be interpreted as basis set information.
+
 #### Fixing the Error
 Type in the correct atomic symbol.
+
 ### Convergence failure -- run terminated
+
 ----
+
 #### Description of Error
+
 At the end of your output, you get a line such as
+
     >>>>>>>>>> Convergence criterion not met.
     SCF Done:  E(RHF) =  -2131.95693715     A.U. after  257 cycles
                 Convg  =    0.8831D-03             -V/T =  2.0048
@@ -194,7 +216,9 @@ At the end of your output, you get a line such as
     Error termination via Lnk1e in /disc30/g98/l502.exe.
     Job cpu time:  0 days  0 hours  5 minutes  0.5 seconds.
     File lengths (MBytes):  RWF=   15 Int=    0 D2E=    0 Chk=    8 Scr=    1
+
 or
+
      >>>>>>>>>> Convergence criterion not met.
     SCF Done:  E(UHF) =  -918.564956094     A.U. after   65 cycles
                 Convg  =    0.4502D-04             -V/T =  2.0002
@@ -205,9 +229,13 @@ or
     Error termination via Lnk1e in /disc30/g98/l502.exe.
     Job cpu time:  0 days  0 hours  3 minutes 56.2 seconds.
     File lengths (MBytes):  RWF=   11 Int=    0 D2E=    0 Chk=    8 Scr=    1
+
 #### Explanation of Error
+
 The SCF (self-consistent field) procedure has failed to converge.
+
 #### Fixing the Error
+
 The SCF procedure might fail to converge if a poor guess is provided for the molecular orbitals.
 * Try using a better guess (guess=read) by carrying out an SCF using the same starting structure, but at a lower level of theory such as HF/STO-3G.
 * If this doesn't work, one could try using an alternate SCF converger such as SCF=QC or SCF=XQC (if you expect difficulties before you start running).
@@ -215,22 +243,36 @@ In some cases, a poor geometry can result in an unconverged SCF, if a bond is wa
 * Fixing the initial geometry may fix the problem.
 In some cases, the optimizer itself takes a bad step, resulting in this error.
 * Resubmitting the job with the penultimate (or another) point and a newly evaluated Hessian can fix this.
+
 ### FOPT requested but NVar= XX while NDOF= YY
+
 ----
+
 #### Description of Error
+
 At the end of your output, you get a line such as
+
     FOPT requested but NVar= 29 while NDOF= 15.
     Error termination via Lnk1e in /disc30/g98/l202.exe.
     Job cpu time:  0 days  0 hours  0 minutes  1.3 seconds.
     File lengths (MBytes):  RWF=   11 Int=    0 D2E=    0 Chk=    1 Scr=    1
+
 #### Explanation of Error
+
 You have requested a full optimization (FOpt), including checking the variables to make sure the correct number are present. The check indicates that there is an error.
-####Fixing the Error
+
+#### Fixing the Error
+
 If NDOF is less than NVar, then it means that the molecule is being run in a lower symmetry than it actually is, and you should consider running it with higher symmetry. If NVar is less than NDIF, it usually means that your z-matrix has too many constraints, not appropriate to the actual symmetry. You can bypass the check using Opt instead of FOpt, but this is not recommended.
+
 ### Unable to project read-in occupied orbitals.
+
 ----
+
 #### Description of Error
+
 At the end of your output, you get lines such as
+
     Initial guess read from the checkpoint file:
     BiAq7_3+_C2.chk
     Unable to project full set of read-in orbitals.
@@ -238,41 +280,67 @@ At the end of your output, you get lines such as
     Unable to project read-in occupied orbitals.
     Error termination via Lnk1e in /disc30/g98/l401.exe.
     Job cpu time:  0 days  0 hours  0 minutes 29.5 seconds.
-    File lengths (MBytes):  RWF=   18 Int=    0 D2E=    0 Chk=   17 Scr=    1、
+    File lengths (MBytes):  RWF=   18 Int=    0 D2E=    0 Chk=   17 Scr=    1
+
 #### Explanation of Error
 You are reading in a molecular-orbital guess from the checkpoint file, but the projection from the old to the new basis set has failed. This can happen if certain pseudopotential basis sets (CEP-121G*) are used with polarization functions where no polarization functions actually exist. In some cases Gaussian uses a placeholder polarization functions with zero exponent.
+
 #### Fixing the Error
+
 * Don't use CEP-121G*, use CEP-121G for the elements in question (it is the same as CEP-121G for many elements)
 * A workaround is not to use the guess.
+
 ### KLT.ge.NIJTC in GetRSB
+
 ----
+
 #### Description of Error
+
 At the end of your output, you get lines such as
+
      (rs|ai) integrals will be sorted in core.
      KLT.ge.NIJTC in GetRSB.
      Error termination via Lnk1e in /disc30/g98/l906.exe.
      Job cpu time:  0 days  0 hours  0 minutes 32.7 seconds.
      File lengths (MBytes):  RWF=  514 Int=    0 D2E=    0 Chk=   10 Scr=    1
+
 #### Explanation of Error
+
 The MP2 calculation has failed. It may be related to the pseudopotential problem above.
+
 #### Fixing the Error
+
 Don't use CEP-121G*, use CEP-121G for the elements in question (it is the same as CEP-121G for many elements)
+
 ### Symbol XXX not found in Z-matrix
+
 ----
+
 #### Description of Error
+
 At the end of your output, you get lines such as
+
     Symbol "H3NNN" not found in Z-matrix.
     Error termination via Lnk1e in /disc30/g98/l101.exe.
     Job cpu time:  0 days  0 hours  0 minutes  0.5 seconds.
     File lengths (MBytes):  RWF=    6 Int=    0 D2E=    0 Chk=   14 Scr=    1
+
 #### Explanation of Error
+
 This is an input error. You have typed in a variable name (in the above example, H3NNN) that is not in the z-matrix.
+
 #### Fixing the Error
+
 Either type the correct symbol, or add it to the z-matrix, as required.
+
 ### Variable X has invalid number of steps.
+
 ----
+
 ####　Description of Error
+
 At the end of your output, you get lines such as
+
 　　　 Scan the potential surface.
 　　　 Variable   Value     No. Steps Step-Size
 　　　 -------- ----------- --------- ---------
@@ -280,58 +348,85 @@ At the end of your output, you get lines such as
  　　　Error termination via Lnk1e in /disc30/g98/l108.exe.
  　　　Job cpu time:  0 days  0 hours  0 minutes  0.7 seconds.
  　　　File lengths (MBytes):  RWF=   11 Int=    0 D2E=    0 Chk=   13 Scr=    1
+
 #### Explanation of Error
+
 This is an input error. You are attempting to do a generate rigid potential energy scan. Most likely, you have two blank lines instead of one between the z-matrix and the variables.
+
 #### Fixing the Error
+
 Delete the extra blank line.
+
 ### Problem with the distance matrix.
+
 ----
+
 ####Description of Error
+
 At the end of your output, you get lines such as
+
      Problem with the distance matrix.
     Error termination via Lnk1e in /disc30/g98/l202.exe.
     Job cpu time:  0 days  9 hours 11 minutes 14.3 seconds.
     File lengths (MBytes):  RWF=  634 Int=    0 D2E=    0 Chk=   10 Scr=    1
+
 #### Explanation of Error
+
 This can be an input error. At least two atoms are too close together, with the list given above. (Rare) Sometimes this can be a program error, particularly when one of the distances is NaN. This can happen when trying to optimize diatomics and you start off with too large a distance.
 Fixing the Error
 You will need to check variables and the z-matrix of the atoms in question to make sure there are no atoms closed together. This can be a result of a missing minus sign in a torsion for molecules with planes of symmetry, in which the two atoms related by the plane of symmetry are now coincident (if distance is exactly 0).
+
 ### End of file in ZSymb
 ----
 #### Description of Error
+
 At the end of your output, you get lines such as
+
     Symbolic Z-matrix:
     Charge =  0 Multiplicity = 1
     End of file in ZSymb.
     Error termination via Lnk1e in /disc30/g98/l101.exe.
     Job cpu time:  0 days  0 hours  0 minutes  0.6 seconds.
     File lengths (MBytes):  RWF=    6 Int=    0 D2E=    0 Chk=    9 Scr=    1
+
 #### Explanation of Error
 This is an input error. It can't find the z-matrix. Most likely you intended to get the z-matrix and parameters from the checkpoint file, but forgot to type geom=check.
 #### Fixing the Error
 Add geom=check.
+
 ### Linear search skipped for unknown reason
+
 ----
+
 #### Description of Error
 At the end of your output, you get lines such as
+
     RFO could not converge Lambda in  999 iterations.
     Linear search skipped for unknown reason.
     Error termination via Lnk1e in /disc30/g98/l103.exe.
     Job cpu time:  0 days  7 hours  9 minutes 17.0 seconds.
     File lengths (MBytes):  RWF=   21 Int=    0 D2E=    0 Chk=    6 Scr=    1
+
 #### Explanation of Error
+
 The rational function optimization was not successful during a linear search. Most likely the Hessian is no longer valid.
+
 ####　Fixing the Error
 Restart optimization using Opt=CalcFC.
+
 ### Variable index of 3000 on card XXX is out of range, NVar=XX
+
 ----
+
 #### Description of Error
 At the end of your output, you get lines such as
+
     Variable index of 3000 on card  15 is out of range, NVar=  42.
     Termination in UpdVr1.
     Error termination via Lnk1e in /disc30/g98/l101.exe.
     Job cpu time:  0 days  0 hours  0 minutes  0.5 seconds.
     File lengths (MBytes):  RWF=   11 Int=    0 D2E=    0 Chk=    8 Scr=    1
+
 #### Explanation of Error
 This is an input error. You forgot to add a variable in your Z-matrix to your list. In the above example, it is a variable which defines atom #15.
 #### Fixing the Error
@@ -340,18 +435,23 @@ Add the variable.
 ----
 #### Description of Error
 At the end of your output, you get lines such as
+
     Unknown center X
     Error termination via Lnk1e in /disc30/g98/l101.exe.
     Job cpu time:  0 days  0 hours  0 minutes  0.5 seconds.
     File lengths (MBytes):  RWF=    6 Int=    0 D2E=    0 Chk=    8 Scr=    1
+
 #### Explanation of Error
+
 This is an input error. You are trying to define an atom in a Z-matrix using another non-existent atom (in the above example, X)
+
 #### Fixing the Error
 Fix the atom name.
 ### Determination of dummy atom variables in z-matrix conversion failed
 ---
 #### Description of Error
 At the end of your output, you get lines such as
+
      Error termination request processed by link 9999.
      Error termination via Lnk1e in /disc30/g98/l9999.exe.
      Job cpu time:  0 days  1 hours 53 minutes 10.4 seconds.
@@ -362,16 +462,19 @@ At the end of your output, you get lines such as
     Determination of dummy atom variables in z-matrix conversion failed.
     Determination of dummy atom variables in z-matrix conversion failed.
     NNew=      6.03366976D+01 NOld=      5.07835896D+01 Diff= 9.55D+00
+
 #### Explanation of Error
 The conversion from redundant internal coordinates to Z-matrix coordinates failed because of the dummy atoms. You will have to make do with the Cartesion coordinates.
 #### Fixing the Error
 The geometry optimization converged, but Gaussian couldn't convert back to the input z-matrix.
-###malloc failed
+### malloc failed
 ----
 #### Description of Error
 At the end of your output, you get lines such as
+
    malloc failed.: Resource temporarily unavailable
    malloc failed.
+
 #### Explanation of Error
 This is not strictly a Gaussian error. It typically means that the computer has run out of memory, perhaps because you asked for too much memory in the %mem line.
 #### Fixing the Error
@@ -380,6 +483,7 @@ Reduce the amount of memory.
 ----
 #### Description of Error
 At the end of your output, you get lines such as
+
     ----
     -2 1
     ----
@@ -393,6 +497,7 @@ At the end of your output, you get lines such as
                                                            
       ?
     Error termination via Lnk1e in /disc30/g98/l101.exe.
+
 #### Explanation of Error
 This is an input error. If the title line is forgotten when using geom=modify, then it interprets the charge multiplicity line (in the above example, "-2 1") as the title, and then tries to interpret the variable list as the charge/multiplicity line.
 #### Fixing the Error
@@ -400,11 +505,13 @@ Put in the title line.
 ### Attempt to redefine unrecognized symbol "XXXXX"
 ----
 At the end of your output, you get lines such as
+
     O2WXC  90. 
     Attempt to redefine unrecognized symbol "O2WXC".
     Error termination via Lnk1e in /disc30/g98/l101.exe.
     Job cpu time:  0 days  0 hours  0 minutes  0.5 seconds.
     File lengths (MBytes):  RWF=    6 Int=    0 D2E=    0 Chk=    8 Scr=    1
+
 #### Explanation of Error
 This is an input error. You are attempting a geom=modify, but a variable whose value you are attempting to replace does not exist in the checkpoint file.
 #### Fixing the Error
@@ -412,11 +519,13 @@ Either specify the correct checkpoint file or variable.
 ### Inconsistency #2 in MakNEB
 ----
 At the end of your output, you get lines such as
+
     Standard basis: 3-21G (6D, 7F)
     Inconsistency #2 in MakNEB.
     Error termination via Lnk1e in /disc30/g98/l301.exe.
     Job cpu time:  0 days  3 hours 46 minutes 57.4 seconds.
     File lengths (MBytes):  RWF=  245 Int=    0 D2E=    0 Chk=   11 Scr=    1
+
 #### Explanation of Error
 This is an input error. You have had a change in point group, and you specified iop(2/15=4,2/16=2,2/17=7) to try to avoid program crashing.
 #### Fixing the Error
@@ -424,7 +533,9 @@ Be very careful with iop, or remove altogether.
 ### galloc: could not allocate memory
 ----
 In the output file, you get
+
      galloc: could not allocate memory
+
 #### Explanation of Error
 This is a memory allocation error due to lack of memory. Gaussian handles memory in such a way that it actually uses about 1G more than %MEM.
 #### Fixing the Error
