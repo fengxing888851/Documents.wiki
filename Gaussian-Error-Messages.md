@@ -1,5 +1,5 @@
-## Normal Termination of Gaussian XX
-----
+### Normal Termination of Gaussian XX
+
 Normally Gaussian will terminate with a line such as
     
     Job cpu time:  0 days  6 hours 57 minutes 42.2 seconds.
