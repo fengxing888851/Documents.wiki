@@ -71,20 +71,24 @@ Geometry optimizations usually fail to converge for one of a few reasons.
 * If your starting force constants matrix (Hessian) is poor, use a better one. This typically manifests itself when they vary a lot between levels, or if there is a large geometry change during the optimization. One can carry out a series of linked jobs (--Link1--). If you have a previous job, then usually Opt=ReadFC works well, but occasionally Opt=CalcFC, or rarely Opt=CalcAll are needed. In these cases, the forces are often converged, but the steps are not, and the final output will look like
 
              Item               Value     Threshold  Converged?
-     Maximum Force            0.000401     0.000450     YES
-     RMS     Force            0.000178     0.000300     YES
-     Maximum Displacement     0.010503     0.001800     NO 
-     RMS     Displacement     0.003163     0.001200     NO 
+        Maximum Force            0.000401     0.000450     YES
+        RMS     Force            0.000178     0.000300     YES
+        Maximum Displacement     0.010503     0.001800     NO 
+        RMS     Displacement     0.003163     0.001200     NO 
 * Rarely, the coordinate system itself may be at fault. If z-matrix coordinates are being used, then in some cases, poor choices can be made, which result in angles, or three consecutive atoms of the four atoms used to define a torsion angle (dihedral angle) may be collinear (the angle is close to 0 or 180 degrees), which can give problems. In this case one can either formulate a better z-matrix or use the default redundant internal coordinates.
 * If these methods fail, another option would be to change the optimization method from the default to another type, such as opt=ef (if the number of variables is less than 50) or opt=gdiis (for floppy molecules).
 
 ### angle Alpha is outside the valid range of 0 to 180
 ----
 #### Description of Error
+
 At the end of your output, you get a line such as
+
      ------------------------------------------------------------------------
      Error termination via Lnk1e in /disc30/g98/l716.exe.
+
 The lines above will be a z-matrix, above which will contain lines such as
+
      Error on Z-matrix card number    9
      angle Alpha is outside the valid range of 0 to 180.
      Conversion from Z-matrix to cartesian coordinates failed:
@@ -95,6 +99,7 @@ The lines above will be a z-matrix, above which will contain lines such as
     ...
       9   9  H     8   0.962154(  8)   1   -1.879( 16)   2    0.000( 23)   0
     ...
+
 #### Explanation of Error
 This means that the Gaussian job terminated abnormally because an angle x in the z-matrix optimized to become outside the allowed range of 0 < x < 180.
 #### Fixing the Error
