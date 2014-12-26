@@ -340,15 +340,15 @@ Either type the correct symbol, or add it to the z-matrix, as required.
 ####　Description of Error
 
 At the end of your output, you get lines such as
-
-　　　 Scan the potential surface.
-　　　 Variable   Value     No. Steps Step-Size
-　　　 -------- ----------- --------- ---------
-　　　 Variable  1 has invalid number of steps      -1.
- 　　　Error termination via Lnk1e in /disc30/g98/l108.exe.
- 　　　Job cpu time:  0 days  0 hours  0 minutes  0.7 seconds.
- 　　　File lengths (MBytes):  RWF=   11 Int=    0 D2E=    0 Chk=   13 Scr=    1
-
+'''
+Scan the potential surface.
+Variable   Value     No. Steps Step-Size
+-------- ----------- --------- ---------
+Variable  1 has invalid number of steps      -1.
+Error termination via Lnk1e in /disc30/g98/l108.exe.
+Job cpu time:  0 days  0 hours  0 minutes  0.7 seconds.
+File lengths (MBytes):  RWF=   11 Int=    0 D2E=    0 Chk=   13 Scr=    1
+'''
 #### Explanation of Error
 
 This is an input error. You are attempting to do a generate rigid potential energy scan. Most likely, you have two blank lines instead of one between the z-matrix and the variables.
