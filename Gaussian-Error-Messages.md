@@ -551,6 +551,7 @@ The value for %MEM should be at least 1GB less than the value specified in the j
 
 There is no matter! This message comes often for linear molecules. Gaussview cannot modify your output results. It is a visualization software, although it help building input files. Calculations have normal terminated. 
 
+###Predicted change in Energy= 0.000000D+00
 ---
              Item               Value     Threshold  Converged?
      Maximum Force            0.087447     0.000450     NO
