@@ -541,3 +541,26 @@ In the output file, you get
 This is a memory allocation error due to lack of memory. Gaussian handles memory in such a way that it actually uses about 1G more than %MEM.
 #### Fixing the Error
 The value for %MEM should be at least 1GB less than the value specified in the job submission script. Conversely, the value specified for h_vmem in your job script should be at least 1GB greater than the amount specified in the %MEM directive in your Gaussian input file. The exact increment needed seems to depend on the job type and input details; 1GB is a conservative value determined empirically.
+
+
+### CConnectionGLOD:Orient_Dipole_Derivative() Unable to orient dipole derivatives
+
+---
+
+#### Explanation and Fixing the Error
+
+There is no matter! This message comes often for linear molecules. Gaussview cannot modify your output results. It is a visualization software, although it help building input files. Calculations have normal terminated. 
+
+---
+             Item               Value     Threshold  Converged?
+     Maximum Force            0.087447     0.000450     NO
+     RMS     Force            0.004143     0.000300     NO
+     Maximum Displacement     0.000000     0.001800     YES
+     RMS     Displacement     0.000000     0.001200     YES
+     Predicted change in Energy= 0.000000D+00
+     Optimization aborted.
+     -- No acceptable step.
+
+#### Explanation and Fixing the Error
+
+This may happen when the potential well is sharp enough,according to my physical intuition.Under this situation,you have a large force but small displacement.
