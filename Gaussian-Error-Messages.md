@@ -565,3 +565,23 @@ There is no matter! This message comes often for linear molecules. Gaussview can
 #### Explanation and Fixing the Error
 
 This may happen when the potential well is sharp enough,according to my physical intuition.Under this situation,you have a large force but small displacement.
+
+### Bend failed for angle
+------
+
+    Berny optimization.
+    Using GEDIIS/GDIIS optimizer.
+    Bend failed for angle     3 -     6 -     5
+    Tors failed for dihedral     7 -     3 -     6 -     5
+    Tors failed for dihedral     4 -     5 -     6 -     3
+    Tors failed for dihedral    21 -     5 -     6 -     3
+    FormBX had a problem.
+    Error termination via Lnk1e in /ichec/packages/gaussian/09d01/l103.exe at
+    Wed Aug 27 23:51:19 2014.
+    Job cpu time:       5 days 21 hours 58 minutes 55.8 seconds.
+
+#### Explanation and Fixing the Error
+
+It seems you have some linear bends around the 3-5-6 angle. You can try several options:
+You can kill all the dihedrals related to the 3-6-5 angle or make an explicit definition of the linear bends involved.
+A simpler option is to restart the optimization at point it has stopped reading the current geometry and forcing Gaussian to rebuild the set of red. internals using `geom=(checkpoint,newdefinition)`.
