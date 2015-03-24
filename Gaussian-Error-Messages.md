@@ -141,39 +141,39 @@ G09 Rev D.01 有时会出现 “Operation on file out of range” 的提示信�
 
 Operation on file out of range 错误在这里出现，程序试图通过对比两组猜测 （Guess）来生成新的猜测：
 
-B after Tr= 0.000000 0.000000 0.000000
-Rot= ..............................
-Guess basis will be translated and rotated to current coordinates.
-B after Tr= 0.000000 0.000000 0.000000
-Rot= ................................
-Guess basis will be translated and rotated to current coordinates.
-CkInt1: FT= 1.11D-01
-Max alpha theta= 11.111 degrees.
-Operation on file out of range.
+    B after Tr= 0.000000 0.000000 0.000000
+    Rot= ..............................
+    Guess basis will be translated and rotated to current coordinates.
+    B after Tr= 0.000000 0.000000 0.000000
+    Rot= ................................
+    Guess basis will be translated and rotated to current coordinates.
+    CkInt1: FT= 1.11D-01
+    Max alpha theta= 11.111 degrees.
+    Operation on file out of range.
 
 出错的原因是两组猜测中的线性独立基函数（basis function）数目不一致。
 
 如果你在输出文件中从末尾往前搜索"NBsUse"，在最后一个结构（即出错的那个结 构）中线性独立基函数数目是1111
 
-NBasis= 1234 RedAO= T EigKep= 1.01D-06 NBF= 1234
-NBsUse= 1111 1.00D-06 EigRej= 6.66D-07 NBFU= 1111
+    NBasis= 1234 RedAO= T EigKep= 1.01D-06 NBF= 1234
+    NBsUse= 1111 1.00D-06 EigRej= 6.66D-07 NBFU= 1111
 
 如果继续往前搜索，上一个结构（最后一个正常完成优化的结构）线性独立基函数 数目是1110
 
-NBasis= 1234 RedAO= T EigKep= 1.01D-06 NBF= 1234
-NBsUse= 1110 1.00D-06 EigRej= 6.66D-07 NBFU= 1110
+    NBasis= 1234 RedAO= T EigKep= 1.01D-06 NBF= 1234
+    NBsUse= 1110 1.00D-06 EigRej= 6.66D-07 NBFU= 1110
 
 两个结构的线性独立基函数数目不一致，Link 401无法处理这种情况，所以报错。
 
 遇到这种情况有几种方法处理：
 
-A) 减少弥散函数数目。另外Pople基组容易出现这种问题，而较新的Dunning基组 不容易出现
+>A) 减少弥散函数数目。另外Pople基组容易出现这种问题，而较新的Dunning基组 不容易出现
 
-B) 从chk文件读取几何结构重新进行几何优化。不过在接下的优化步骤中还可能出 现同样问题，需要再重复该步骤。
+>B) 从chk文件读取几何结构重新进行几何优化。不过在接下的优化步骤中还可能出 现同样问题，需要再重复该步骤。
 
-C) 使用“Guess=Always”，每步都重新生成猜测。不过只推荐用于基态SCF比较容易 得到的体系。复杂体系，比如需要使用broken symmetry SCF的体系就不推荐。
+>C) 使用“Guess=Always”，每步都重新生成猜测。不过只推荐用于基态SCF比较容易 得到的体系。复杂体系，比如需要使用broken symmetry SCF的体系就不推荐。
 
-D) 使用开壳层波函数，比如 "UB3LYP" 代替 "B3LYP"。这可以完全避免出现该问 题，不过计算量要增大很多。
+>D) 使用开壳层波函数，比如 "UB3LYP" 代替 "B3LYP"。这可以完全避免出现该问 题，不过计算量要增大很多。
 
 #### Fixing the Error
 Don't ask for the information in the checkpoint file (i.e. re-calculate or type in what you need)
